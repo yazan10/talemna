@@ -1,0 +1,6 @@
+{
+  "name": "أكاديمية صيانة سوفت وير الموبايل",
+  "description": "منصة دورات احترافية متخصصة في صيانة وبرمجة سوفت وير الهواتف الذكية (المبتدئ، المتقدم، الشامل).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
