@@ -9,8 +9,9 @@ const PAGE_SVG = (
 
 /**
  * BootLoadingScreen — شاشة التحميل الرئيسية فقط:
- * كتاب بتقلب صفحات + تأثير الكرات المدارية تحته في نفس المشهد،
- * فوق خلفية المنصة ضبابية (backdrop-blur). مدة متوازنة ~2 ثانية.
+ * مشهد واحد متوازن عمودياً: كتاب متقلب فوقه، كرات مدارية تحته،
+ * ثم الاسم وشريط التقدم — كل شيء بمقاسات مضبوطة لا تتكدس.
+ * خلفية الصفحة الرئيسية تظهر خلفها ضبابية.
  */
 export const BootLoadingScreen: React.FC<{ onReady?: () => void }> = ({ onReady }) => {
   const [progress, setProgress] = useState(10);
@@ -21,6 +22,7 @@ export const BootLoadingScreen: React.FC<{ onReady?: () => void }> = ({ onReady 
       setProgress((p) => (p >= 96 ? 96 : p + Math.random() * 12));
     }, 150);
 
+    // ~2s balanced duration
     const readyTimer = setTimeout(() => {
       setProgress(100);
       if (onReady) onReady();
@@ -40,7 +42,7 @@ export const BootLoadingScreen: React.FC<{ onReady?: () => void }> = ({ onReady 
       dir="rtl"
       role="status"
       aria-label="جاري تحميل المنصة"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center px-4 transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[100] overflow-hidden transition-opacity duration-500 ${
         progress >= 100 ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
@@ -49,26 +51,14 @@ export const BootLoadingScreen: React.FC<{ onReady?: () => void }> = ({ onReady 
         className="absolute inset-0 bg-[#0d1117]/70"
         style={{ backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)' }}
       />
-
-      {/* Decorative glows above the blur */}
       <div className="absolute -top-32 -right-32 w-72 h-72 sm:w-96 sm:h-96 bg-[#275EFE]/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-32 -left-32 w-72 h-72 sm:w-96 sm:h-96 bg-[#23C4F8]/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 flex flex-col items-center text-center max-w-md w-full">
-        {/* Flipping book loader */}
-        <div className="boot-loader mb-0">
-          <div>
-            <ul>
-              {[...Array(6)].map((_, i) => (
-                <li key={i}>{PAGE_SVG}</li>
-              ))}
-            </ul>
-          </div>
-          <span>جاري التحميل...</span>
-        </div>
+      {/* Single vertically-centered scene — compact & evenly spaced */}
+      <div className="relative z-10 h-full flex flex-col items-center justify-center gap-3 sm:gap-4 px-4">
 
-        {/* Orbital balls — same scene, under the book */}
-        <div className="orbital-main h-[130px] sm:h-[150px] mt-2 scale-[0.8] sm:scale-90">
+        {/* Orbital balls */}
+        <div className="orbital-main h-[100px] sm:h-[115px] shrink-0 scale-[0.62] sm:scale-[0.72]">
           <div className="orbital-loaders">
             {[...Array(9)].map((_, i) => (
               <div key={`l${i}`} className="orbital-loader"></div>
@@ -83,27 +73,44 @@ export const BootLoadingScreen: React.FC<{ onReady?: () => void }> = ({ onReady 
           </div>
         </div>
 
-        <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight mb-1 mt-1">
-          منصة وأكاديمية تعليمنا
-        </h1>
-        <p className="text-xs sm:text-sm text-gray-400 font-semibold mb-8">
-          المحاضر يزن السلاق • جاري تهيئة مختبر السوفت وير...
-        </p>
-
-        {/* Progress bar */}
-        <div className="w-full max-w-xs h-1.5 rounded-full bg-white/10 overflow-hidden mx-auto">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#23C4F8] via-[#2997ff] to-[#275EFE] transition-all duration-300 ease-out"
-            style={{ width: `${Math.min(progress, 100)}%` }}
-          />
+        {/* Progress bar + percentage (tight group) */}
+        <div className="text-center shrink-0 -mt-1">
+          <div className="w-56 sm:w-72 mx-auto h-2 rounded-full bg-white/10 overflow-hidden ring-1 ring-white/10">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#23C4F8] via-[#2997ff] to-[#275EFE] transition-all duration-300 ease-out"
+              style={{ width: `${Math.min(progress, 100)}%` }}
+            />
+          </div>
+          <p className="mt-1.5 text-[11px] sm:text-xs text-gray-300 font-mono font-bold" dir="ltr">
+            {Math.round(Math.min(progress, 100))}%
+          </p>
         </div>
-        <p className="mt-3 text-[10px] sm:text-xs text-gray-500 font-mono" dir="ltr">
-          {Math.round(Math.min(progress, 100))}%
-        </p>
+
+        {/* Book loader below the progress bar */}
+        <div className="boot-loader !scale-[0.55] sm:!scale-[0.65] origin-top shrink-0 -mt-2">
+          <div>
+            <ul>
+              {[...Array(6)].map((_, i) => (
+                <li key={i}>{PAGE_SVG}</li>
+              ))}
+            </ul>
+          </div>
+          <span>جاري التحميل...</span>
+        </div>
+
+        {/* Title */}
+        <div className="text-center shrink-0 -mt-2">
+          <h1 className="text-base sm:text-xl font-extrabold tracking-tight mb-0.5">
+            منصة وأكاديمية تعليمنا
+          </h1>
+          <p className="text-[11px] sm:text-sm text-gray-400 font-semibold">
+            المحاضر يزن السلاق • جاري تهيئة مختبر السوفت وير...
+          </p>
+        </div>
       </div>
 
-      <footer className="absolute bottom-5 inset-x-0 text-center text-[10px] sm:text-xs text-gray-500 px-4">
-        أكاديمية احتراف سوفت وير الموبايل © {new Date().getFullYear()} — جميع الأجهزة وجميع الشاشات
+      <footer className="absolute bottom-4 inset-x-0 text-center text-[10px] text-gray-500 px-4 z-10">
+        أكاديمية احتراف سوفت وير الموبايل © {new Date().getFullYear()}
       </footer>
     </div>
   );

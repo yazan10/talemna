@@ -47,7 +47,8 @@ export const GlobalNav: React.FC<GlobalNavProps> = ({
 
     if (clickCountRef.current >= 6) {
       clickCountRef.current = 0;
-      onTriggerAdminAccess();
+      // Open the standalone admin page in a separate tab
+      window.open(`${window.location.pathname}?admin=1`, '_blank', 'noopener');
       return;
     }
 
@@ -66,14 +67,18 @@ export const GlobalNav: React.FC<GlobalNavProps> = ({
         
         {/* Left: Brand & All-in-One Dropdown Menu */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          {/* Mobile Menu Button (Hamburger for drawer) */}
+          {/* Mobile Menu Button — animated burger (opens drawer) */}
           <button
             type="button"
             onClick={onToggleMobileMenu}
-            className="md:hidden w-8 h-8 rounded-full bg-[#1c1c1e] hover:bg-[#2c2c2e] text-[#f5f5f7] flex items-center justify-center border border-[#333333] transition-colors apple-btn-active shrink-0"
+            className="md:hidden shrink-0"
             aria-label="فتح القائمة الجانبية"
           >
-            <Menu className="w-4 h-4" />
+            <span className="burger block">
+              <span className="burger-line"></span>
+              <span className="burger-line"></span>
+              <span className="burger-line"></span>
+            </span>
           </button>
 
           {/* Dedicated Brand Container with Platform Logo */}

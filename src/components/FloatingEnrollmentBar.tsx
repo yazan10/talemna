@@ -20,7 +20,7 @@ export const FloatingEnrollmentBar: React.FC<FloatingEnrollmentBarProps> = ({
   const origPriceInfo = formatPrice(currentCourse.originalPrice, currentCurrency);
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-30 frosted-glass border-t border-[#e0e0e0] px-4 md:px-8 py-2.5 select-none transition-all shadow-lg">
+    <div className="hidden md:block fixed bottom-0 left-0 right-0 z-30 frosted-glass border-t border-[#e0e0e0] px-4 md:px-8 py-2.5 select-none transition-all shadow-lg">
       <div className="max-w-[1140px] mx-auto flex items-center justify-between gap-4">
         
         {/* Course Info */}

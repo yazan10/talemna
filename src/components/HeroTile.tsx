@@ -119,7 +119,7 @@ export const HeroTile: React.FC<HeroTileProps> = ({
                 12 ساعة تدريبية • 6 محاضرات • 3 أسابيع. التفرقة بين الهارد والسوفت، الوضع الآمن، DFU Mode، والباك أب.
               </p>
             </div>
-            <div className="flex items-center justify-between text-[11px] font-bold text-[#0066cc] pt-2 border-t border-[#e5e5ea]">
+            <div className="flex items-center justify-between gap-1.5 flex-wrap text-[10.5px] sm:text-[11px] font-bold text-[#0066cc] pt-2 border-t border-[#e5e5ea]">
               <span>حل 80% من مشاكل السوق</span>
               <span className="flex items-center gap-1">عرض التفاصيل <ChevronLeft className="w-3 h-3" /></span>
             </div>
@@ -134,7 +134,7 @@ export const HeroTile: React.FC<HeroTileProps> = ({
                 : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#1d1d1f]/50 opacity-80'
             }`}
           >
-            <div className="absolute top-2 left-2 bg-[#ff9f0a] text-black text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+            <div className="absolute top-2 left-2 bg-[#ff9f0a] text-black text-[9.5px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full">
               الأشمل والأكثر طلباً ⭐
             </div>
             <div>
@@ -156,7 +156,7 @@ export const HeroTile: React.FC<HeroTileProps> = ({
                 45 ساعة تدريبية • 18 محاضرة • 9 أسابيع. فلاش 14+ براند، تيست بوينت وفايرهاوس، إنعاش الهارد بريك، وفك FRP.
               </p>
             </div>
-            <div className={`flex items-center justify-between text-[11px] font-bold pt-2 border-t ${activeCourseTier === 'comprehensive' ? 'border-[#333333] text-[#30d158]' : 'border-[#e5e5ea] text-[#0066cc]'}`}>
+            <div className={`flex items-center justify-between gap-1.5 flex-wrap text-[10.5px] sm:text-[11px] font-bold pt-2 border-t ${activeCourseTier === 'comprehensive' ? 'border-[#333333] text-[#30d158]' : 'border-[#e5e5ea] text-[#0066cc]'}`}>
               <span>احتراف متكامل + شهادة YSM-XXX</span>
               <span className="flex items-center gap-1">عرض التفاصيل <ChevronLeft className="w-3 h-3" /></span>
             </div>
@@ -171,7 +171,7 @@ export const HeroTile: React.FC<HeroTileProps> = ({
                 : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#0066cc]/50 opacity-80'
             }`}
           >
-            <div className="absolute top-2 left-2 bg-[#2c8fff] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+            <div className="absolute top-2 left-2 bg-[#2c8fff] text-white text-[9.5px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full">
               دورة تخصصية جديدة 🔓
             </div>
             <div>
@@ -188,7 +188,7 @@ export const HeroTile: React.FC<HeroTileProps> = ({
                 8 ساعات • 4 أيام (ساعتان يومياً). تشخيص Carrier Lock، الطريقة الرسمية وخدمات IMEI، رموز NCK و MCK لكل شركات الاتصالات.
               </p>
             </div>
-            <div className={`flex items-center justify-between text-[11px] font-bold pt-2 border-t ${activeCourseTier === 'network-unlock' ? 'border-[#1e4066] text-[#2c8fff]' : 'border-[#e5e5ea] text-[#0066cc]'}`}>
+            <div className={`flex items-center justify-between gap-1.5 flex-wrap text-[10.5px] sm:text-[11px] font-bold pt-2 border-t ${activeCourseTier === 'network-unlock' ? 'border-[#1e4066] text-[#2c8fff]' : 'border-[#e5e5ea] text-[#0066cc]'}`}>
               <span>شهادة معتمدة • 700 ₪ فقط</span>
               <span className="flex items-center gap-1">عرض التفاصيل <ChevronLeft className="w-3 h-3" /></span>
             </div>

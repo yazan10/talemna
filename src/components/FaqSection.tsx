@@ -29,7 +29,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenCheckout }) => {
             <span>الإجابات المباشرة والاستفسارات الشائعة</span>
           </div>
 
-          <h2 className="text-[28px] sm:text-[36px] font-bold text-[#1d1d1f] tracking-tight leading-[1.2] mb-3">
+          <h2 className="scroll-reveal edge-blur-x text-[28px] sm:text-[36px] font-bold text-[#1d1d1f] tracking-tight leading-[1.2] mb-3">
             الأسئلة الشائعة حول دورة أساسيات السوفت وير
           </h2>
           <p className="text-[15px] sm:text-[16px] text-[#7a7a7a] font-bold">

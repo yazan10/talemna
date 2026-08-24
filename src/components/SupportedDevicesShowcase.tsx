@@ -95,7 +95,7 @@ export const SupportedDevicesShowcase: React.FC<SupportedDevicesShowcaseProps> =
             <span>كتالوج الأجهزة والبراندات المشمولة في الدورة</span>
           </div>
 
-          <h2 className="text-[26px] sm:text-[34px] font-bold text-[#1d1d1f] leading-tight">
+          <h2 className="scroll-reveal edge-blur-x text-[26px] sm:text-[34px] font-bold text-[#1d1d1f] leading-tight">
             تغطية شاملة لجميع موديلات <span className="text-[#0066cc]">Android & iOS & HyperOS</span>
           </h2>
           

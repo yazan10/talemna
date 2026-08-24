@@ -28,7 +28,7 @@ export const ToolsAndBoxesShowcase: React.FC<ToolsShowcaseProps> = ({
             <Cpu className="w-3.5 h-3.5" />
             <span>الأدوات والبرامج الاحترافية المشمولة</span>
           </div>
-          <h2 className="text-[26px] sm:text-[36px] font-bold text-[#1d1d1f] tracking-tight mb-3">
+          <h2 className="scroll-reveal edge-blur-x text-[26px] sm:text-[36px] font-bold text-[#1d1d1f] tracking-tight mb-3">
             برامج وأدوات الصيانة التي ستتقن استخدامها
           </h2>
           <p className="text-[14px] sm:text-[17px] text-[#555555] font-bold leading-relaxed mb-4">

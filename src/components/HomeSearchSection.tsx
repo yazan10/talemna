@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Search, X, BookOpen, GraduationCap, Wrench, ArrowLeft } from 'lucide-react';
+import { X, BookOpen, GraduationCap, Wrench, ArrowLeft } from 'lucide-react';
 import { COURSES } from '../data/coursesData';
 import { WifiSearchLoader } from './WifiSearchLoader';
 
@@ -97,38 +97,76 @@ export const HomeSearchSection: React.FC = () => {
 
   return (
     <section className="w-full px-4 sm:px-6 lg:px-8 py-6 max-w-3xl mx-auto" aria-label="البحث في المنصة">
-      {/* Search input */}
-      <form onSubmit={runSearch} className="relative flex items-center gap-2" role="search">
-        <div className="relative flex-1">
-          <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
-          <input
-            type="search"
-            value={query}
-            onChange={(ev) => setQuery(ev.target.value)}
-            placeholder="ابحث عن دورة، محاضرة، أو مهارة... (مثال: تفليش، DFU، نسخ احتياطي)"
-            aria-label="حقل البحث في المنصة"
-            className="w-full bg-[#1c1c1e] border border-white/10 focus:border-[#2997ff] rounded-2xl ps-11 pe-10 py-3.5 text-sm sm:text-base text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#2997ff]/30 transition-all shadow-lg"
-            dir="rtl"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={clearSearch}
-              aria-label="مسح البحث"
-              className="absolute left-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-gray-500 hover:text-white hover:bg-white/10 transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
+      {/* PODA search — glowing conic border */}
+      <form onSubmit={runSearch} role="search">
+        <div className="poda">
+          {/* Layered glow borders */}
+          <div className="poda-layer darkBorderBg"></div>
+          <div className="poda-layer glow-layer"></div>
+          <div className="poda-layer white-layer"></div>
+          <div className="poda-layer border-layer"></div>
+
+          <div className="poda-main">
+            {/* Pink accent glow near the icon */}
+            <div className="poda-pink-mask"></div>
+
+            {/* Gradient search icon (start side in RTL) */}
+            <div className="poda-search-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                viewBox="0 0 24 24"
+                strokeWidth="2"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                height="24"
+                fill="none"
+              >
+                <circle stroke="url(#podaSearch)" r="8" cy="11" cx="11"></circle>
+                <line stroke="url(#podaSearchL)" y2="16.65" y1="22" x2="16.65" x1="22"></line>
+                <defs>
+                  <linearGradient gradientTransform="rotate(50)" id="podaSearch">
+                    <stop stopColor="#f8e7f8" offset="0%"></stop>
+                    <stop stopColor="#b6a9b7" offset="50%"></stop>
+                  </linearGradient>
+                  <linearGradient id="podaSearchL">
+                    <stop stopColor="#b6a9b7" offset="0%"></stop>
+                    <stop stopColor="#837484" offset="50%"></stop>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <input
+              type="search"
+              value={query}
+              onChange={(ev) => setQuery(ev.target.value)}
+              placeholder="ابحث عن دورة، محاضرة، أو مهارة..."
+              aria-label="حقل البحث في المنصة"
+              className="poda-input"
+              dir="rtl"
+            />
+
+            {/* Clear button styled as the filter chip */}
+            {query ? (
+              <button
+                type="button"
+                onClick={clearSearch}
+                aria-label="مسح البحث"
+                className="poda-filter-icon"
+              >
+                <X className="w-5 h-5 text-[#d6d6e6]" />
+              </button>
+            ) : (
+              <>
+                <button type="submit" aria-label="بحث" className="poda-filter-icon" disabled={query.trim().length < 2 || searching}>
+                  <ArrowLeft className="w-5 h-5 text-[#d6d6e6]" />
+                </button>
+                <div className="poda-filter-border"></div>
+              </>
+            )}
+          </div>
         </div>
-        <button
-          type="submit"
-          disabled={query.trim().length < 2 || searching}
-          className="shrink-0 inline-flex items-center gap-2 px-5 sm:px-7 py-3.5 rounded-2xl bg-gradient-to-l from-[#275EFE] to-[#0066cc] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm transition-all active:scale-95 shadow-lg shadow-[#275EFE]/25"
-        >
-          <span className="hidden sm:inline">بحث</span>
-          <ArrowLeft className="w-4 h-4" />
-        </button>
       </form>
 
       {/* Processing state — WiFi animation */}

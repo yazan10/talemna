@@ -48,7 +48,7 @@ export const CertificatesManagerSection: React.FC<CertificatesSectionProps> = ({
             <Award className="w-3.5 h-3.5" />
             <span>نظام الشهادات والتوثيق الرسمي الرقمي</span>
           </div>
-          <h2 className="text-[28px] sm:text-[36px] font-bold text-[#1d1d1f] tracking-tight mb-3">
+          <h2 className="scroll-reveal edge-blur-x text-[28px] sm:text-[36px] font-bold text-[#1d1d1f] tracking-tight mb-3">
             شهادة إتمام دورة أساسيات صيانة السوفت وير للموبايل
           </h2>
           <p className="text-[15px] sm:text-[17px] text-[#555555] font-bold leading-relaxed">

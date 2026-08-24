@@ -30,7 +30,7 @@ export const SubNav: React.FC<SubNavProps> = ({
   };
 
   return (
-    <div className="sticky top-[54px] z-40 w-full frosted-glass border-b border-[#e0e0e0] select-none shadow-xs">
+    <div className="sticky top-[56px] z-40 w-full frosted-glass border-b border-[#e0e0e0] select-none shadow-xs overflow-x-auto no-scrollbar">
       <div className="max-w-[1280px] mx-auto px-4 md:px-8 h-[48px] flex items-center justify-between gap-3">
         
         {/* Left: Platform quick filters (Android vs HyperOS vs iOS vs All) */}

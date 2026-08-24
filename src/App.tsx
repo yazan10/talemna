@@ -29,6 +29,7 @@ import { BootLoadingScreen } from './components/BootLoadingScreen';
 import { ChipTransitionLoader } from './components/ChipTransitionLoader';
 import { HomeSearchSection } from './components/HomeSearchSection';
 import { AdminApp } from './components/AdminApp';
+import { useScrollReveal } from './components/ScrollReveal';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { FloatingEnrollmentBar } from './components/FloatingEnrollmentBar';
@@ -98,8 +99,13 @@ export default function App() {
   const [dataVersion, setDataVersion] = useState(0);
   const handleDataChanged = () => setDataVersion((v) => v + 1);
 
-  // Boot loading screen state (shown until platform content is ready)
+  // Boot loading screen state — homepage renders only AFTER boot completes,
+  // so entrance animations (RevealText) don't fire behind the loading screen.
   const [bootLoading, setBootLoading] = useState(true);
+
+  // Scroll-reveal animations container (activates .scroll-reveal elements on scroll)
+  // NOTE: hook must run unconditionally at the top level of the component.
+  const mainRef = useScrollReveal<HTMLDivElement>();
 
   // Chip loader overlay state (shown when switching between course tracks)
   const [switchingTrack, setSwitchingTrack] = useState<CourseTier | null>(null);
@@ -264,13 +270,10 @@ export default function App() {
   // 1. Render Cyber Security Lockdown Screen if breach attempted
   if (cyberThreatDetected) {
     return (
-      <>
-        {bootLoading && <BootLoadingScreen onReady={() => setBootLoading(false)} />}
-        <CyberLockdownScreen
-          threatDetails={threatDetails}
-          onReset={() => setCyberThreatDetected(false)}
-        />
-      </>
+      <CyberLockdownScreen
+        threatDetails={threatDetails}
+        onReset={() => setCyberThreatDetected(false)}
+      />
     );
   }
 
@@ -306,11 +309,16 @@ export default function App() {
     );
   }
 
-  return (
-    <div className="min-h-screen bg-[#000000] text-[#f5f5f7] flex flex-col relative font-sans antialiased overflow-x-hidden selection:bg-[#0066cc] selection:text-white" dir="rtl">
+  // 3.5 Boot loading screen FIRST — homepage content mounts only after it finishes
+  if (bootLoading) {
+    return <BootLoadingScreen onReady={() => setBootLoading(false)} />;
+  }
 
-      {/* Boot Loading Screen (all devices & screen sizes) */}
-      {bootLoading && <BootLoadingScreen onReady={() => setBootLoading(false)} />}
+  return (
+    <div ref={mainRef} className="min-h-screen bg-[#000000] text-[#f5f5f7] flex flex-col relative font-sans antialiased overflow-x-hidden selection:bg-[#0066cc] selection:text-white" dir="rtl">
+
+      {/* Boot Loading Screen (homepage only — content renders after it finishes) */}
+      {/* removed inline overlay; boot gate is handled above */}
 
       {/* Chip Transition Loader (course track switching) */}
       {switchingTrack && <ChipTransitionLoader />}

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   X,
   Smartphone,
@@ -58,6 +58,17 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
 }) => {
   const clickCountRef = useRef(0);
   const lastClickTimeRef = useRef(0);
+  const [closing, setClosing] = useState(false);
+
+  // Animate slide-out before unmounting
+  const requestClose = () => {
+    if (closing) return;
+    setClosing(true);
+    setTimeout(() => {
+      onClose();
+      setClosing(false);
+    }, 230);
+  };
 
   if (!isOpen) return null;
 
@@ -77,10 +88,9 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
 
     if (clickCountRef.current >= 6) {
       clickCountRef.current = 0;
-      onClose();
-      if (onTriggerAdminAccess) {
-        onTriggerAdminAccess();
-      }
+      requestClose();
+      // Open the standalone admin page in a separate tab
+      window.open(`${window.location.pathname}?admin=1`, '_blank', 'noopener');
       return;
     }
 
@@ -88,7 +98,7 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
   };
 
   const scrollTo = (elementId: string) => {
-    onClose();
+    requestClose();
     setTimeout(() => {
       const el = document.getElementById(elementId);
       if (el) {
@@ -101,12 +111,12 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
     <div className="fixed inset-0 z-50 flex select-none">
       {/* Backdrop overlay */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity animate-in fade-in"
-        onClick={onClose}
+        className={`fixed inset-0 bg-black/80 backdrop-blur-md ${closing ? 'drawer-backdrop closing' : 'drawer-backdrop'}`}
+        onClick={requestClose}
       />
 
       {/* Slide-out Sidebar from right */}
-      <div className="relative mr-auto w-full max-w-[340px] sm:max-w-[380px] bg-[#141416] text-[#f5f5f7] h-full shadow-2xl z-10 flex flex-col border-l border-[#2c2c2e] animate-in slide-in-from-right duration-300">
+      <div className={`relative mr-auto w-full max-w-[340px] sm:max-w-[380px] bg-[#141416] text-[#f5f5f7] h-full shadow-2xl z-10 flex flex-col border-l border-[#2c2c2e] ${closing ? 'drawer-panel closing' : 'drawer-panel'}`}>
         
         {/* Drawer Header */}
         <div className="p-4 border-b border-[#2c2c2e] flex items-center justify-between bg-[#1a1a1d]">
@@ -128,11 +138,17 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
             </div>
           </div>
 
+          {/* Animated burger close button (X shape when open) */}
           <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#242428] hover:bg-[#323238] text-[#a1a1a6] hover:text-white flex items-center justify-center transition-colors apple-btn-active border border-[#333338]"
+            onClick={requestClose}
+            className="shrink-0 p-1.5"
+            aria-label="إغلاق القائمة الجانبية"
           >
-            <X className="w-4 h-4" />
+            <span className="burger is-open block">
+              <span className="burger-line"></span>
+              <span className="burger-line"></span>
+              <span className="burger-line"></span>
+            </span>
           </button>
         </div>
 
@@ -215,7 +231,7 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
           {onOpenStudentPortal && (
             <button
               onClick={() => {
-                onClose();
+                requestClose();
                 onOpenStudentPortal();
               }}
               className="w-full bg-gradient-to-r from-[#003918]/60 to-[#002447]/60 border border-[#30d158]/40 p-3 rounded-2xl flex items-center justify-between text-right transition-all hover:border-[#30d158] apple-btn-active"
@@ -247,7 +263,7 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
             {onOpenDownloads && (
               <button
                 onClick={() => {
-                  onClose();
+                  requestClose();
                   onOpenDownloads();
                 }}
                 className="w-full text-right p-2.5 rounded-xl hover:bg-[#242426] text-[#2997ff] bg-[#0066cc]/10 font-bold text-[12.5px] flex items-center justify-between transition-colors border border-[#0066cc]/20"
@@ -356,7 +372,7 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
         <div className="p-4 bg-[#1a1a1d] border-t border-[#2c2c2e]">
           <button
             onClick={() => {
-              onClose();
+              requestClose();
               onOpenCheckout('fundamentals');
             }}
             className="w-full bg-[#0066cc] hover:bg-[#0071e3] text-white text-[13.5px] font-bold py-3 px-4 rounded-full transition-all apple-btn-active shadow-lg flex items-center justify-center gap-2"
