@@ -22,12 +22,12 @@ export const BootLoadingScreen: React.FC<{ onReady?: () => void }> = ({ onReady 
       setProgress((p) => (p >= 96 ? 96 : p + Math.random() * 12));
     }, 150);
 
-    // ~2s balanced duration
+    // Fast, ultra-responsive boot duration (~700ms)
     const readyTimer = setTimeout(() => {
       setProgress(100);
       if (onReady) onReady();
-      setTimeout(() => setHidden(true), 600);
-    }, 2000);
+      setTimeout(() => setHidden(true), 300);
+    }, 700);
 
     return () => {
       clearInterval(interval);

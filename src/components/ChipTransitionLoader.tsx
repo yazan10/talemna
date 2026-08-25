@@ -6,15 +6,6 @@ import React, { useEffect } from 'react';
  * متجاوب مع جميع الأجهزة والشاشات (الـ SVG يتمدد تلقائياً).
  */
 export const ChipTransitionLoader: React.FC = () => {
-  // Lock page scroll while the transition overlay is visible
-  useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, []);
-
   return (
     <div
       dir="ltr"

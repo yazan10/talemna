@@ -1,0 +1,25 @@
+{
+  "name": "أكاديمية تعليمنا | دبلوم صيانة سوفت وير الموبايل",
+  "short_name": "تعليمنا سوفت وير",
+  "description": "الأكاديمية التخصصية الأولى لبرمجة وصيانة سوفت وير الموبايل، فك قفل الشاشة و FRP وحمايات الهواتف الذكية مع المحاضر يزن السلاق.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#0066cc",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -99,17 +99,42 @@ export default function App() {
   const [dataVersion, setDataVersion] = useState(0);
   const handleDataChanged = () => setDataVersion((v) => v + 1);
 
-  // Synchronize with shared cloud database on load
+  // Synchronize with shared cloud database on load, focus, and periodic background cycle
   useEffect(() => {
-    localDb.syncWithCloudBackend().then(() => {
-      handleDataChanged();
-    });
+    const doSync = () => {
+      localDb.syncWithCloudBackend().then((res) => {
+        if (res.updated) {
+          handleDataChanged();
+        }
+      }).catch(() => {});
+    };
+
+    doSync();
+
+    // Auto sync on tab focus or visibility return
+    const handleFocus = () => {
+      if (document.visibilityState === 'visible') {
+        doSync();
+      }
+    };
+
+    // Periodic background sync cycle (every 15s) so all devices remain perfectly in sync
+    const syncInterval = setInterval(doSync, 15000);
 
     const handleCloudUpdate = () => {
       handleDataChanged();
     };
+
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleFocus);
     window.addEventListener('yazan-cloud-db-updated', handleCloudUpdate);
-    return () => window.removeEventListener('yazan-cloud-db-updated', handleCloudUpdate);
+
+    return () => {
+      clearInterval(syncInterval);
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleFocus);
+      window.removeEventListener('yazan-cloud-db-updated', handleCloudUpdate);
+    };
   }, []);
 
   // Boot loading screen state — homepage renders only AFTER boot completes,

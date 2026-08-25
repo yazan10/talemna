@@ -299,6 +299,15 @@ const STORAGE_KEYS = {
   ANALYTICS_EVENTS: 'yazan_academy_v4_analytics_events',
 };
 
+let cloudSyncTimer: any = null;
+export function scheduleGlobalCloudSync(): void {
+  if (typeof window === 'undefined') return;
+  if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = setTimeout(() => {
+    localDb.triggerCloudSync().catch(() => {});
+  }, 100);
+}
+
 export const localDb = {
   // System Settings & Maintenance Mode
   getSettings(): SystemSettings {
@@ -330,6 +339,7 @@ export const localDb = {
     const updated = { ...current, ...updates };
     try {
       localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -463,6 +473,7 @@ export const localDb = {
     }
     try {
       localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -474,6 +485,7 @@ export const localDb = {
     const updated = exams.filter((e) => e.id !== examId);
     try {
       localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -526,6 +538,7 @@ export const localDb = {
     const updated = [newSubmission, ...existing];
     try {
       localStorage.setItem(STORAGE_KEYS.EXAM_SUBMISSIONS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -558,6 +571,7 @@ export const localDb = {
     });
     try {
       localStorage.setItem(STORAGE_KEYS.EXAM_SUBMISSIONS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -569,6 +583,7 @@ export const localDb = {
     const updated = existing.filter((s) => s.id !== submissionId);
     try {
       localStorage.setItem(STORAGE_KEYS.EXAM_SUBMISSIONS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -791,6 +806,7 @@ export const localDb = {
     const updated = [newStudent, ...existing];
     try {
       localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -841,6 +857,7 @@ export const localDb = {
     });
     try {
       localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -892,6 +909,7 @@ export const localDb = {
     const updated = existing.filter((s) => s.studentId.toLowerCase() !== normalized && s.id.toLowerCase() !== normalized);
     try {
       localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -976,6 +994,7 @@ ${portalUrl}
     const updated = [newSession, ...existing];
     try {
       localStorage.setItem(STORAGE_KEYS.ATTENDANCE_SESSIONS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -987,6 +1006,7 @@ ${portalUrl}
     const updated = existing.map((s) => (s.id === sessionId ? { ...s, status: 'closed' as const } : s));
     try {
       localStorage.setItem(STORAGE_KEYS.ATTENDANCE_SESSIONS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -998,6 +1018,7 @@ ${portalUrl}
     const updated = existing.filter((s) => s.id !== sessionId);
     try {
       localStorage.setItem(STORAGE_KEYS.ATTENDANCE_SESSIONS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -1682,6 +1703,7 @@ ${portalUrl}
     const updated = [newPost, ...existing];
     try {
       localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -1703,6 +1725,7 @@ ${portalUrl}
     });
     try {
       localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -1714,6 +1737,7 @@ ${portalUrl}
     const updated = existing.map((p) => (p.id === id ? { ...p, pinned: !p.pinned } : p));
     try {
       localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -1732,6 +1756,7 @@ ${portalUrl}
     });
     try {
       localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -1743,6 +1768,7 @@ ${portalUrl}
     const updated = existing.filter((p) => p.id !== id);
     try {
       localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -1781,6 +1807,7 @@ ${portalUrl}
     const updated = [newReview, ...existing];
     try {
       localStorage.setItem(STORAGE_KEYS.REVIEWS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -1792,6 +1819,7 @@ ${portalUrl}
     const updated = existing.filter((r) => r.id !== id);
     try {
       localStorage.setItem(STORAGE_KEYS.REVIEWS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -1803,6 +1831,7 @@ ${portalUrl}
     const updated = existing.map((r) => (r.id === id ? { ...r, verified: !r.verified } : r));
     try {
       localStorage.setItem(STORAGE_KEYS.REVIEWS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -1839,6 +1868,7 @@ ${portalUrl}
     const updated = [newRecord, ...existing];
     try {
       localStorage.setItem(STORAGE_KEYS.CONSULTATIONS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -1850,6 +1880,7 @@ ${portalUrl}
     const updated = existing.map((c) => (c.id === id ? { ...c, status } : c));
     try {
       localStorage.setItem(STORAGE_KEYS.CONSULTATIONS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -1861,6 +1892,7 @@ ${portalUrl}
     const updated = existing.filter((c) => c.id !== id);
     try {
       localStorage.setItem(STORAGE_KEYS.CONSULTATIONS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -1898,6 +1930,7 @@ ${portalUrl}
     const updated = [newRecord, ...existing];
     try {
       localStorage.setItem(STORAGE_KEYS.CUSTOM_ORDERS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -1909,6 +1942,7 @@ ${portalUrl}
     const updated = existing.map((o) => (o.id === id ? { ...o, status } : o));
     try {
       localStorage.setItem(STORAGE_KEYS.CUSTOM_ORDERS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -1920,6 +1954,7 @@ ${portalUrl}
     const updated = existing.filter((o) => o.id !== id);
     try {
       localStorage.setItem(STORAGE_KEYS.CUSTOM_ORDERS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -1981,6 +2016,7 @@ ${portalUrl}
     const updated = [newTicket, ...existing];
     try {
       localStorage.setItem(STORAGE_KEYS.SUPPORT_TICKETS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -2015,6 +2051,7 @@ ${portalUrl}
     const updated = existing.map((t) => (t.id === ticket.id ? updatedTicket : t));
     try {
       localStorage.setItem(STORAGE_KEYS.SUPPORT_TICKETS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
     } catch {
       // ignore
     }
@@ -2028,6 +2065,7 @@ ${portalUrl}
     );
     try {
       localStorage.setItem(STORAGE_KEYS.SUPPORT_TICKETS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -2039,6 +2077,7 @@ ${portalUrl}
     const updated = existing.filter((t) => t.id !== ticketId && t.ticketNumber !== ticketId);
     try {
       localStorage.setItem(STORAGE_KEYS.SUPPORT_TICKETS, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -2112,6 +2151,7 @@ ${portalUrl}
       if (data.stats && typeof data.stats === 'object') {
         localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(data.stats));
       }
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -2215,6 +2255,7 @@ ${portalUrl}
     }
     try {
       localStorage.setItem(STORAGE_KEYS.INVOICES, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -2226,6 +2267,7 @@ ${portalUrl}
     const updated = existing.filter((i) => i.invoiceNumber !== invoiceNumber);
     try {
       localStorage.setItem(STORAGE_KEYS.INVOICES, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -2259,6 +2301,7 @@ ${portalUrl}
     }
     try {
       localStorage.setItem(STORAGE_KEYS.CUSTOM_PACKAGES, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;
@@ -2270,6 +2313,7 @@ ${portalUrl}
     const updated = existing.filter((p) => p.id !== pkgId);
     try {
       localStorage.setItem(STORAGE_KEYS.CUSTOM_PACKAGES, JSON.stringify(updated));
+      scheduleGlobalCloudSync();
       return true;
     } catch {
       return false;

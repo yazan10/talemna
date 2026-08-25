@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Official Academy Diamond Brand Mark -->
+  <defs>
+    <filter id="markShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#002b66" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <g transform="translate(256, 256) rotate(45) translate(-256, -256)" filter="url(#markShadow)">
+    <!-- Main Navy Diamond Base -->
+    <rect x="116" y="116" width="280" height="280" rx="28" fill="#002d62" />
+
+    <!-- White Intersecting Lattice -->
+    <rect x="156" y="156" width="200" height="200" rx="18" fill="none" stroke="#ffffff" stroke-width="44" stroke-linejoin="miter" />
+
+    <!-- Satellite Corner Diamonds -->
+    <rect x="76" y="206" width="100" height="100" rx="14" fill="#0052cc" />
+    <rect x="336" y="206" width="100" height="100" rx="14" fill="#0052cc" />
+    <rect x="206" y="76" width="100" height="100" rx="14" fill="#002d62" />
+    <rect x="206" y="336" width="100" height="100" rx="14" fill="#002d62" />
+
+    <!-- White Frame -->
+    <rect x="180" y="180" width="152" height="152" rx="12" fill="#ffffff" />
+
+    <!-- Center Cyan Core Gem -->
+    <rect x="206" y="206" width="100" height="100" rx="10" fill="#0099ff" />
+  </g>
+</svg>

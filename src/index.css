@@ -6,45 +6,36 @@
   }
 
   * {
-    font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+    font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
     -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
   }
 
-  html, body {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
     overflow-x: hidden;
     max-width: 100vw;
     width: 100%;
     margin: 0;
     padding: 0;
-  }
-
-  /* منع الزوم العشوائي على iOS مع الحفاظ على إمكانية التكبير اليدوي المحدود */
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* حجم خط أدنى 16px على المدخلات لمنع التكبير التلقائي في iOS */
-  input, select, textarea {
-    font-size: max(16px, 1em) !important;
-  }
-
-  /* الحفاظ على حجم خط مقروء في جميع الحالات */
-  body {
-    -webkit-text-size-adjust: 100% !important;
-    -moz-text-size-adjust: 100% !important;
-    -ms-text-size-adjust: 100% !important;
-    text-size-adjust: 100% !important;
-  }
-
-  /* مسافة آمنة لأجهزة النوتش في الأسفل */
-  body {
     padding-bottom: env(safe-area-inset-bottom);
+    color: #1d1d1f;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 700;
   }
 
-  /* شريط تمرير مخفي للأشرطة الأفقية القابلة للسحب (موبايل) */
+  /* Prevent automatic zooming on focus in iOS while keeping crisp typography */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* Hidden scrollbars for smooth horizontal swipeable pills */
   .no-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -53,36 +44,10 @@
     display: none;
   }
 
-  /* إعدادات scroll وسلوك اللمس للموبايل */
-  html {
-    scroll-behavior: smooth;
-    touch-action: manipulation;
-    overscroll-behavior-y: none;
-  }
-
-  body {
-      overflow-x: hidden;
-      padding-bottom: env(safe-area-inset-bottom);
-      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
-      color: #1d1d1f;
-      background-color: #ffffff;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      font-weight: 700;
-      -webkit-text-size-adjust: 100%;
-      max-width: 100vw;
-      touch-action: manipulation;
-    }
-
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
     font-weight: 700;
     letter-spacing: -0.02em;
-  }
-
-  button, input, select, textarea, span, p, a, div {
-    font-family: 'IBM Plex Sans Arabic', sans-serif !important;
-    -webkit-text-size-adjust: 100%;
   }
 }
 
