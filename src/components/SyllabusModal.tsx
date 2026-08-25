@@ -61,7 +61,7 @@ export const SyllabusModal: React.FC<SyllabusModalProps> = ({
                   : 'bg-white text-[#555555] hover:text-[#1d1d1f] border border-[#d2d2d7]'
               }`}
             >
-              {c.id === 'comprehensive' ? 'الدورة التدريبية الشاملة (18 محاضرة • 45 ساعة)' : 'دورة الأساسيات (6 محاضرات • 12 ساعة)'}
+              {c.title} ({c.lecturesCount} محاضرات • {c.durationHours} ساعة)
             </button>
           ))}
         </div>

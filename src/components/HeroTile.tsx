@@ -21,7 +21,9 @@ import {
   Wrench,
   Cpu,
   Star,
-  ChevronLeft
+  ChevronLeft,
+  Server,
+  FolderLock
 } from 'lucide-react';
 
 interface HeroTileProps {
@@ -51,10 +53,17 @@ export const HeroTile: React.FC<HeroTileProps> = ({
 
   const fundamentalsCourse = COURSES.find(c => c.id === 'fundamentals') || COURSES[1] || COURSES[0];
   const comprehensiveCourse = COURSES.find(c => c.id === 'comprehensive') || COURSES[0];
+  const networkUnlockCourse = COURSES.find(c => c.id === 'network-unlock');
+  const mdmUnlockCourse = COURSES.find(c => c.id === 'mdm-unlock');
+  const serverUnlockCourse = COURSES.find(c => c.id === 'server-unlock');
 
   const fundPriceInfo = formatPrice(fundamentalsCourse.price, currentCurrency);
   const compPriceInfo = formatPrice(comprehensiveCourse.price, currentCurrency);
   const compOrigInfo = formatPrice(comprehensiveCourse.originalPrice, currentCurrency);
+  const netPriceInfo = formatPrice(networkUnlockCourse?.price || 700, currentCurrency);
+  const mdmPriceInfo = formatPrice(mdmUnlockCourse?.price || 1300, currentCurrency);
+  const mdmOrigInfo = formatPrice(mdmUnlockCourse?.originalPrice || 1600, currentCurrency);
+  const serverPriceInfo = formatPrice(serverUnlockCourse?.price || 280, currentCurrency);
 
   const handleSelectTier = (tier: CourseTier) => {
     setActiveCourseTier(tier);
@@ -63,7 +72,7 @@ export const HeroTile: React.FC<HeroTileProps> = ({
 
   return (
     <section id="hero" className="w-full bg-[#ffffff] pt-6 sm:pt-12 pb-8 sm:pb-12 px-3.5 sm:px-6 md:px-8 border-b border-[#e5e5ea] select-none">
-      <div className="max-w-[1140px] mx-auto text-center">
+      <div className="max-w-[1280px] mx-auto text-center">
         
         {/* Top Badges */}
         <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-3 sm:mb-4">
@@ -84,110 +93,178 @@ export const HeroTile: React.FC<HeroTileProps> = ({
 
           {/* Subtitle */}
           <RevealText as="p" mode="blur" delay={350}
-            text="من الصفر التام حتى الاحتراف المتقدم وإنعاش الأجهزة الميتة (Hard Brick)، فك أقفال FRP و iCloud قانونياً، والتعامل مع جميع المعالجات والبوكسات."
+            text="من الصفر التام حتى الاحتراف المتقدم وإنعاش الأجهزة الميتة (Hard Brick)، فك أقفال FRP و iCloud و MDM قانونياً، والتعامل مع جميع المعالجات والبوكسات والسيرفرات."
             className="text-[13px] sm:text-[16px] text-[#555555] font-bold max-w-[880px] mx-auto leading-relaxed mb-5 sm:mb-7 mt-2 block text-right sm:text-center" />
         </ScrollFadeBlur>
 
         {/* Course Toggle Cards in Hero */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 max-w-[1100px] mx-auto mb-6 sm:mb-8 text-right">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-3.5 max-w-[1280px] mx-auto mb-6 sm:mb-8 text-right">
           
           {/* Card 1: Fundamentals */}
           <div
             onClick={() => handleSelectTier('fundamentals')}
-            className={`p-3.5 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
+            className={`p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
               activeCourseTier === 'fundamentals'
                 ? 'bg-[#0066cc]/5 border-[#0066cc] shadow-md ring-2 ring-[#0066cc]/20'
-                : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#0066cc]/50 opacity-80'
+                : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#0066cc]/50 opacity-85'
             }`}
           >
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="bg-[#0066cc] text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                  الدورة 1: التأسيسية
+              <div className="flex items-center justify-between gap-1.5 mb-2">
+                <span className="bg-[#0066cc] text-white text-[9.5px] sm:text-[10.5px] font-bold px-2 py-0.5 rounded-full">
+                  1. التأسيسية
                 </span>
-                <span className="text-[13px] sm:text-[14px] font-extrabold text-[#0066cc]">
+                <span className="text-[12.5px] sm:text-[13.5px] font-extrabold text-[#0066cc]">
                   {fundPriceInfo.formatted}
                 </span>
               </div>
-              <h3 className="text-[15px] sm:text-[16px] font-bold text-[#1d1d1f] mb-1">
-                دورة أساسيات صيانة السوفت وير
+              <h3 className="text-[13.5px] sm:text-[14px] font-bold text-[#1d1d1f] mb-1">
+                أساسيات السوفت وير
               </h3>
-              <p className="text-[11px] sm:text-[12px] text-[#666666] font-bold leading-relaxed mb-3">
-                12 ساعة تدريبية • 6 محاضرات • 3 أسابيع. التفرقة بين الهارد والسوفت، الوضع الآمن، DFU Mode، والباك أب.
+              <p className="text-[10.5px] sm:text-[11.5px] text-[#666666] font-bold leading-relaxed mb-2.5">
+                12 ساعة • 6 محاضرات • حل 80% من المشاكل اليومية (DFU، Safe Mode، والباك أب).
               </p>
             </div>
-            <div className="flex items-center justify-between gap-1.5 flex-wrap text-[10.5px] sm:text-[11px] font-bold text-[#0066cc] pt-2 border-t border-[#e5e5ea]">
-              <span>حل 80% من مشاكل السوق</span>
-              <span className="flex items-center gap-1">عرض التفاصيل <ChevronLeft className="w-3 h-3" /></span>
+            <div className="flex items-center justify-between gap-1 text-[10px] sm:text-[10.5px] font-bold text-[#0066cc] pt-2 border-t border-[#e5e5ea]">
+              <span>تأسيس صلب للمبتدئين</span>
+              <span className="flex items-center gap-0.5">التفاصيل <ChevronLeft className="w-3 h-3" /></span>
             </div>
           </div>
 
           {/* Card 2: Comprehensive */}
           <div
             onClick={() => handleSelectTier('comprehensive')}
-            className={`p-3.5 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden ${
+            className={`p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden ${
               activeCourseTier === 'comprehensive'
                 ? 'bg-[#1d1d1f] border-[#1d1d1f] text-white shadow-xl ring-2 ring-[#1d1d1f]/30'
-                : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#1d1d1f]/50 opacity-80'
+                : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#1d1d1f]/50 opacity-85'
             }`}
           >
-            <div className="absolute top-2 left-2 bg-[#ff9f0a] text-black text-[9.5px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full">
-              الأشمل والأكثر طلباً ⭐
+            <div className="absolute top-1.5 left-1.5 bg-[#ff9f0a] text-black text-[8.5px] sm:text-[9px] font-extrabold px-1.5 py-0.2 rounded-full">
+              الأشمل ⭐
             </div>
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className={`text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full ${activeCourseTier === 'comprehensive' ? 'bg-[#30d158] text-black' : 'bg-[#1d1d1f] text-white'}`}>
-                  الدورة 2: الدورة الشاملة
+              <div className="flex items-center justify-between gap-1.5 mb-2 mt-2 sm:mt-0">
+                <span className={`text-[9.5px] sm:text-[10.5px] font-bold px-2 py-0.5 rounded-full ${activeCourseTier === 'comprehensive' ? 'bg-[#30d158] text-black' : 'bg-[#1d1d1f] text-white'}`}>
+                  2. الشاملة
                 </span>
                 <div className="text-left shrink-0">
-                  <span className={`text-[14px] sm:text-[15px] font-extrabold ${activeCourseTier === 'comprehensive' ? 'text-[#30d158]' : 'text-[#0066cc]'}`}>
+                  <span className={`text-[12.5px] sm:text-[13.5px] font-extrabold ${activeCourseTier === 'comprehensive' ? 'text-[#30d158]' : 'text-[#0066cc]'}`}>
                     {compPriceInfo.formatted}
                   </span>
-                  <span className="text-[10px] line-through text-[#86868b] block">{compOrigInfo.formatted}</span>
+                  <span className="text-[9.5px] line-through text-[#86868b] block">{compOrigInfo.formatted}</span>
                 </div>
               </div>
-              <h3 className={`text-[15px] sm:text-[16px] font-bold mb-1 ${activeCourseTier === 'comprehensive' ? 'text-white' : 'text-[#1d1d1f]'}`}>
-                الدورة التدريبية الشاملة في السوفت وير
+              <h3 className={`text-[13.5px] sm:text-[14px] font-bold mb-1 ${activeCourseTier === 'comprehensive' ? 'text-white' : 'text-[#1d1d1f]'}`}>
+                الدورة الشاملة المتكاملة
               </h3>
-              <p className={`text-[11px] sm:text-[12px] font-bold leading-relaxed mb-3 ${activeCourseTier === 'comprehensive' ? 'text-[#d2d2d7]' : 'text-[#666666]'}`}>
-                45 ساعة تدريبية • 18 محاضرة • 9 أسابيع. فلاش 14+ براند، تيست بوينت وفايرهاوس، إنعاش الهارد بريك، وفك FRP.
+              <p className={`text-[10.5px] sm:text-[11.5px] font-bold leading-relaxed mb-2.5 ${activeCourseTier === 'comprehensive' ? 'text-[#d2d2d7]' : 'text-[#666666]'}`}>
+                45 ساعة • 18 محاضرة • 14+ براند، تيست بوينت، إنعاش Hard Brick، وشهادة YSM.
               </p>
             </div>
-            <div className={`flex items-center justify-between gap-1.5 flex-wrap text-[10.5px] sm:text-[11px] font-bold pt-2 border-t ${activeCourseTier === 'comprehensive' ? 'border-[#333333] text-[#30d158]' : 'border-[#e5e5ea] text-[#0066cc]'}`}>
-              <span>احتراف متكامل + شهادة YSM-XXX</span>
-              <span className="flex items-center gap-1">عرض التفاصيل <ChevronLeft className="w-3 h-3" /></span>
+            <div className={`flex items-center justify-between gap-1 text-[10px] sm:text-[10.5px] font-bold pt-2 border-t ${activeCourseTier === 'comprehensive' ? 'border-[#333333] text-[#30d158]' : 'border-[#e5e5ea] text-[#0066cc]'}`}>
+              <span>احتراف متكامل</span>
+              <span className="flex items-center gap-0.5">التفاصيل <ChevronLeft className="w-3 h-3" /></span>
             </div>
           </div>
 
           {/* Card 3: Network Unlock (SIM Carrier Lock) */}
           <div
             onClick={() => handleSelectTier('network-unlock')}
-            className={`p-3.5 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden ${
+            className={`p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden ${
               activeCourseTier === 'network-unlock'
                 ? 'bg-[#0a2540] border-[#0066cc] shadow-md ring-2 ring-[#0066cc]/20'
-                : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#0066cc]/50 opacity-80'
+                : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#0066cc]/50 opacity-85'
             }`}
           >
-            <div className="absolute top-2 left-2 bg-[#2c8fff] text-white text-[9.5px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-full">
-              دورة تخصصية جديدة 🔓
+            <div className="absolute top-1.5 left-1.5 bg-[#2c8fff] text-white text-[8.5px] sm:text-[9px] font-extrabold px-1.5 py-0.2 rounded-full">
+              تخصص 🔓
             </div>
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2 mt-4 sm:mt-0">
-                <span className={`text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full ${activeCourseTier === 'network-unlock' ? 'bg-[#2c8fff] text-white' : 'bg-[#0066cc] text-white'}`}>
-                  الدورة 3: فك قفل الشبكات
+              <div className="flex items-center justify-between gap-1.5 mb-2 mt-2 sm:mt-0">
+                <span className={`text-[9.5px] sm:text-[10.5px] font-bold px-2 py-0.5 rounded-full ${activeCourseTier === 'network-unlock' ? 'bg-[#2c8fff] text-white' : 'bg-[#0066cc] text-white'}`}>
+                  3. فك الشبكات
                 </span>
                 <SignalBarsIcon small />
               </div>
-              <h3 className={`text-[15px] sm:text-[16px] font-bold mb-1 ${activeCourseTier === 'network-unlock' ? 'text-white' : 'text-[#1d1d1f]'}`}>
-                فك قفل شبكة شريحة SIM (iPhone و Android)
+              <h3 className={`text-[13.5px] sm:text-[14px] font-bold mb-1 ${activeCourseTier === 'network-unlock' ? 'text-white' : 'text-[#1d1d1f]'}`}>
+                فك قفل شبكة SIM
               </h3>
-              <p className={`text-[11px] sm:text-[12px] font-bold leading-relaxed mb-3 ${activeCourseTier === 'network-unlock' ? 'text-[#c9ddf2]' : 'text-[#666666]'}`}>
-                8 ساعات • 4 أيام (ساعتان يومياً). تشخيص Carrier Lock، الطريقة الرسمية وخدمات IMEI، رموز NCK و MCK لكل شركات الاتصالات.
+              <p className={`text-[10.5px] sm:text-[11.5px] font-bold leading-relaxed mb-2.5 ${activeCourseTier === 'network-unlock' ? 'text-[#c9ddf2]' : 'text-[#666666]'}`}>
+                8 ساعات • 4 أيام. تشخيص Carrier Lock، الطريقة الرسمية، ورموز NCK/MCK.
               </p>
             </div>
-            <div className={`flex items-center justify-between gap-1.5 flex-wrap text-[10.5px] sm:text-[11px] font-bold pt-2 border-t ${activeCourseTier === 'network-unlock' ? 'border-[#1e4066] text-[#2c8fff]' : 'border-[#e5e5ea] text-[#0066cc]'}`}>
-              <span>شهادة معتمدة • 700 ₪ فقط</span>
-              <span className="flex items-center gap-1">عرض التفاصيل <ChevronLeft className="w-3 h-3" /></span>
+            <div className={`flex items-center justify-between gap-1 text-[10px] sm:text-[10.5px] font-bold pt-2 border-t ${activeCourseTier === 'network-unlock' ? 'border-[#1e4066] text-[#2c8fff]' : 'border-[#e5e5ea] text-[#0066cc]'}`}>
+              <span>{netPriceInfo.formatted}</span>
+              <span className="flex items-center gap-0.5">التفاصيل <ChevronLeft className="w-3 h-3" /></span>
+            </div>
+          </div>
+
+          {/* Card 4: MDM Unlock — The 3 Solutions */}
+          <div
+            onClick={() => handleSelectTier('mdm-unlock')}
+            className={`p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden ${
+              activeCourseTier === 'mdm-unlock'
+                ? 'bg-gradient-to-br from-[#1a1429] to-[#2c1d4d] border-[#a855f7] shadow-xl ring-2 ring-[#a855f7]/30 text-white'
+                : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#a855f7]/50 opacity-85'
+            }`}
+          >
+            <div className="absolute top-1.5 left-1.5 bg-gradient-to-r from-[#a855f7] to-[#ec4899] text-white text-[8.5px] sm:text-[9px] font-extrabold px-1.5 py-0.2 rounded-full shadow-sm">
+              3 حلول 🛡️
+            </div>
+            <div>
+              <div className="flex items-center justify-between gap-1.5 mb-2 mt-2 sm:mt-0">
+                <span className={`text-[9.5px] sm:text-[10.5px] font-bold px-2 py-0.5 rounded-full ${activeCourseTier === 'mdm-unlock' ? 'bg-[#a855f7] text-white' : 'bg-[#7e22ce] text-white'}`}>
+                  4. قفل MDM
+                </span>
+                <span className={`text-[12.5px] sm:text-[13.5px] font-extrabold ${activeCourseTier === 'mdm-unlock' ? 'text-[#e9d5ff]' : 'text-[#7e22ce]'}`}>
+                  {mdmPriceInfo.formatted}
+                </span>
+              </div>
+              <h3 className={`text-[13.5px] sm:text-[14px] font-bold mb-1 ${activeCourseTier === 'mdm-unlock' ? 'text-white' : 'text-[#1d1d1f]'}`}>
+                حذف قفل MDM للشركات
+              </h3>
+              <p className={`text-[10.5px] sm:text-[11.5px] font-bold leading-relaxed mb-2.5 ${activeCourseTier === 'mdm-unlock' ? 'text-[#e2d4f5]' : 'text-[#666666]'}`}>
+                15 ساعة • 5 أيام. المسارات الثلاثة: القانوني، التجاوز Bypass، والدائم غير الرسمي.
+              </p>
+            </div>
+            <div className={`flex items-center justify-between gap-1 text-[10px] sm:text-[10.5px] font-bold pt-2 border-t ${activeCourseTier === 'mdm-unlock' ? 'border-[#4c1d95] text-[#d8b4fe]' : 'border-[#e5e5ea] text-[#7e22ce]'}`}>
+              <span>تقسيط 2100 ₪ / 3 دفعات</span>
+              <span className="flex items-center gap-0.5">التفاصيل <ChevronLeft className="w-3 h-3" /></span>
+            </div>
+          </div>
+
+          {/* Card 5: Server Unlock */}
+          <div
+            onClick={() => handleSelectTier('server-unlock')}
+            className={`p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden ${
+              activeCourseTier === 'server-unlock'
+                ? 'bg-gradient-to-br from-[#0c2438] to-[#123e63] border-[#38bdf8] shadow-xl ring-2 ring-[#38bdf8]/30 text-white'
+                : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#38bdf8]/50 opacity-85'
+            }`}
+          >
+            <div className="absolute top-1.5 left-1.5 bg-gradient-to-r from-[#0284c7] to-[#06b6d4] text-white text-[8.5px] sm:text-[9px] font-extrabold px-1.5 py-0.2 rounded-full shadow-sm">
+              جديدة ⚡
+            </div>
+            <div>
+              <div className="flex items-center justify-between gap-1.5 mb-2 mt-2 sm:mt-0">
+                <span className={`text-[9.5px] sm:text-[10.5px] font-bold px-2 py-0.5 rounded-full ${activeCourseTier === 'server-unlock' ? 'bg-[#0284c7] text-white' : 'bg-[#0369a1] text-white'}`}>
+                  5. سيرفرات الفك
+                </span>
+                <span className={`text-[12.5px] sm:text-[13.5px] font-extrabold ${activeCourseTier === 'server-unlock' ? 'text-[#7dd3fc]' : 'text-[#0284c7]'}`}>
+                  {serverPriceInfo.formatted}
+                </span>
+              </div>
+              <h3 className={`text-[13.5px] sm:text-[14px] font-bold mb-1 ${activeCourseTier === 'server-unlock' ? 'text-white' : 'text-[#1d1d1f]'}`}>
+                سيرفرات فك الأقفال
+              </h3>
+              <p className={`text-[10.5px] sm:text-[11.5px] font-bold leading-relaxed mb-2.5 ${activeCourseTier === 'server-unlock' ? 'text-[#bae6fd]' : 'text-[#666666]'}`}>
+                3 ساعات • يومان (90 دقيقة). السيرفرات الرسمية والمسربة، أسعار الجملة وتطبيق عملي.
+              </p>
+            </div>
+            <div className={`flex items-center justify-between gap-1 text-[10px] sm:text-[10.5px] font-bold pt-2 border-t ${activeCourseTier === 'server-unlock' ? 'border-[#075985] text-[#7dd3fc]' : 'border-[#e5e5ea] text-[#0284c7]'}`}>
+              <span>تدريب عملي بحت</span>
+              <span className="flex items-center gap-0.5">التفاصيل <ChevronLeft className="w-3 h-3" /></span>
             </div>
           </div>
 

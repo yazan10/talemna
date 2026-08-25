@@ -1,4 +1,4 @@
-export type CourseTier = 'fundamentals' | 'beginner' | 'advanced' | 'comprehensive' | 'network-unlock';
+export type CourseTier = 'fundamentals' | 'beginner' | 'advanced' | 'comprehensive' | 'network-unlock' | 'mdm-unlock' | 'server-unlock';
 export type PlatformCategory = 'all' | 'android' | 'hyperos' | 'ios';
 export type CurrencyCode = 'ILS' | 'USD' | 'JOD';
 
@@ -38,10 +38,34 @@ export const CONTACT_INFO = {
   phone: '+970598951793',
   whatsappUrl: 'https://wa.me/970598951793',
   whatsappDisplay: '+970 598 951 793',
+  telegram: '@YAZsalaq',
+  telegramUrl: 'https://t.me/YAZsalaq',
+  telegramDisplay: '@YAZsalaq',
   instagram: 'yaz.salaqq',
   instagramUrl: 'https://instagram.com/yaz.salaqq',
   email: 'yazansalaq@gmail.com',
 };
+
+export type DownloadCategory = 'drivers' | 'samsung' | 'xiaomi' | 'apple' | 'mtk' | 'qualcomm' | 'guides' | 'tools' | 'servers';
+
+export interface DownloadItem {
+  id: string;
+  name: string;
+  category: DownloadCategory | string;
+  categoryLabel: string;
+  version: string;
+  fileSize: string;
+  releaseDate: string;
+  description: string;
+  directUrl: string;
+  officialSource: string;
+  sha256?: string;
+  iconType: 'cpu' | 'smartphone' | 'apple' | 'zap' | 'archive' | 'terminal' | 'server';
+  popular?: boolean;
+  supportedCPUs?: string[];
+  downloadsCount?: number;
+  updatedAt?: string;
+}
 
 export interface CourseModule {
   id: string;

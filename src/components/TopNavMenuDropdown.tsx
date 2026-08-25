@@ -19,6 +19,7 @@ import {
   HelpCircle,
   FileText,
   Flame,
+  FolderLock,
 } from 'lucide-react';
 import { CourseTier } from '../types';
 
@@ -54,11 +55,23 @@ export const TopNavMenuDropdown: React.FC<TopNavMenuDropdownProps> = ({
     {
       id: 'course-details',
       title: 'تفاصيل ورسوم الدورات',
-      desc: 'الدورة التأسيسية والدورة الشاملة وخطة الساعات والتقسيط',
+      desc: 'الدورة التأسيسية، الشاملة، فك الشبكات، وحذف قفل MDM',
       icon: Sparkles,
       color: 'from-blue-600 to-indigo-600',
-      badge: 'الأساسية & الشاملة',
+      badge: '4 دورات تخصصية',
       action: () => onNavigate('course-details'),
+    },
+    {
+      id: 'mdm-unlock-course',
+      title: 'دورة حذف قفل MDM (الحلول الثلاثية)',
+      desc: 'المسار القانوني، التجاوز Bypass، والدائم غير الرسمي لأجهزة Apple & Android',
+      icon: FolderLock,
+      color: 'from-purple-600 to-pink-600',
+      badge: 'دورة جديدة 🛡️',
+      action: () => {
+        if (onSelectTrack) onSelectTrack('mdm-unlock');
+        onNavigate('course-details');
+      },
     },
     {
       id: 'what-you-learn',
