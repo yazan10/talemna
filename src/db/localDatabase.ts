@@ -1405,18 +1405,13 @@ ${portalUrl}
       return updated.find((c) => c.id === existingCert.id)!;
     }
 
-    let certCode = data.customCode ? sanitizePlainString(data.customCode) : '';
-    if (!certCode) {
-      let maxNum = 0;
-      existing.forEach((c) => {
-        const match = c.certificateCode.match(/(\d+)/);
-        if (match) {
-          const n = parseInt(match[1], 10);
-          if (!isNaN(n) && n > maxNum) maxNum = n;
-        }
-      });
-      certCode = `${prefix}-${String(maxNum + 1).padStart(3, '0')}`;
-    }
+    // Generate certificate code based on student ID / name hash
+    // Format: YSM-XXX where XXX is derived from student name
+    const nameHash = sanitizePlainString(data.studentName)
+      .split(' ')
+      .map(word => word.charCodeAt(0))
+      .reduce((acc, val) => acc + val, 0);
+    certCode = `YSM-${String(nameHash % 900 + 100).padStart(3, '0')}`;
 
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://yazansallaq.com';
     const verifyUrl = `${origin}/?cert=${certCode}`;
