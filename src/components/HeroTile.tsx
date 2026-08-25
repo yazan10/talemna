@@ -81,9 +81,6 @@ export const HeroTile: React.FC<HeroTileProps> = ({
         <ScrollFadeBlur delayMs={50}>
           <RevealText as="h1" mode="blur" text="دبلوم واحتراف صيانة برمجيات الموبايل"
             className="block text-[24px] sm:text-[38px] md:text-[48px] font-extrabold text-[#1d1d1f] leading-[1.2] mb-2.5 sm:mb-3 tracking-tight" />
-          <RevealText as="span" mode="typing" typingSpeed={45}
-            text="(Android — HyperOS — iOS)"
-            className="block text-[19px] sm:text-[30px] md:text-[36px] text-[#0066cc] mt-1 font-extrabold" />
 
           {/* Subtitle */}
           <RevealText as="p" mode="blur" delay={350}

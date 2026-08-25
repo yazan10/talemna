@@ -246,7 +246,27 @@ export const AdminSettingsManager: React.FC<AdminSettingsManagerProps> = ({
           أدوات خاصة لتنظيف البيانات القديمة أو تصفير سجلات الاختبار قبل إطلاق المنصة للجمهور. احرص على أخذ نسخة احتياطية من تبويب (النسخ الاحتياطي) قبل الحذف.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2">
+          {/* Zero Out Slate for Launch */}
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm('🚀 هل تريد تصفير جميع الأقسام والأرقام وسجلات الطلاب والشهادات والتذاكر للبدء من الصفر النظيف للإطلاق؟')) {
+                localDb.zeroAllAcademyData();
+                onDataChanged();
+                alert('✅ تم تصفير كافة الأقسام والأرقام والبيانات ومزامنة السيرفر السحابي بنجاح!');
+                window.location.reload();
+              }
+            }}
+            className="p-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-2xl text-xs font-bold text-right transition-all flex flex-col justify-between gap-1 shadow-md col-span-1 sm:col-span-2 lg:col-span-1"
+          >
+            <span className="font-extrabold flex items-center gap-1">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-200" />
+              تصفير الأرقام للإطلاق (0)
+            </span>
+            <span className="text-[11px] text-emerald-100 font-normal">تفريغ كل البيانات لبداية حقيقية</span>
+          </button>
+
           {/* Clean Attendance */}
           <button
             type="button"

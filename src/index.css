@@ -53,10 +53,11 @@
     display: none;
   }
 
-  /* إعداداتscroll السلوك للموبايل */
+  /* إعدادات scroll وسلوك اللمس للموبايل */
   html {
     scroll-behavior: smooth;
-    touch-action: pan-y pinch-manipulation;
+    touch-action: manipulation;
+    overscroll-behavior-y: none;
   }
 
   body {
@@ -70,6 +71,7 @@
       font-weight: 700;
       -webkit-text-size-adjust: 100%;
       max-width: 100vw;
+      touch-action: manipulation;
     }
 
   h1, h2, h3, h4, h5, h6 {

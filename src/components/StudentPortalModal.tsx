@@ -764,12 +764,21 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
                         </div>
 
                         {loggedInStudent.certificateCode ? (
-                          <div className="space-y-1 text-[11.5px] text-[#86868b] font-bold">
+                          <div className="space-y-2 text-[11.5px] text-[#86868b] font-bold">
                             <p>
                               كود التوثيق الرسمي: <span className="text-[#f7d070] font-mono">{loggedInStudent.certificateCode}</span>
                             </p>
                             {loggedInStudent.grade && (
                               <p className="text-emerald-400">التقدير: {loggedInStudent.grade}</p>
+                            )}
+                            {loggedInStudent.certificateImageUrl && (
+                              <div className="rounded-xl overflow-hidden border border-[#d4af37]/40 shadow-sm aspect-[16/10] bg-black/40 mt-1.5">
+                                <img
+                                  src={loggedInStudent.certificateImageUrl}
+                                  alt="شهادة التخرج"
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
                             )}
                           </div>
                         ) : studentCertRequest ? (

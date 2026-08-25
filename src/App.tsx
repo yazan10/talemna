@@ -99,6 +99,19 @@ export default function App() {
   const [dataVersion, setDataVersion] = useState(0);
   const handleDataChanged = () => setDataVersion((v) => v + 1);
 
+  // Synchronize with shared cloud database on load
+  useEffect(() => {
+    localDb.syncWithCloudBackend().then(() => {
+      handleDataChanged();
+    });
+
+    const handleCloudUpdate = () => {
+      handleDataChanged();
+    };
+    window.addEventListener('yazan-cloud-db-updated', handleCloudUpdate);
+    return () => window.removeEventListener('yazan-cloud-db-updated', handleCloudUpdate);
+  }, []);
+
   // Boot loading screen state — homepage renders only AFTER boot completes,
   // so entrance animations (RevealText) don't fire behind the loading screen.
   const [bootLoading, setBootLoading] = useState(true);

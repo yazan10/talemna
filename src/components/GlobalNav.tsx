@@ -52,8 +52,8 @@ export const GlobalNav: React.FC<GlobalNavProps> = ({
       return;
     }
 
-    const el = document.getElementById('hero');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    // Scroll smoothly to top of the page (no downward jump)
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const scrollTo = (id: string) => {

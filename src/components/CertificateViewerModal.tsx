@@ -176,9 +176,18 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
           </div>
         </div>
 
-        {/* Certificate Display Area - Simple Design Without Templates */}
+        {/* Certificate Display Area */}
         <div className="p-2 sm:p-6 md:p-8 overflow-y-auto bg-[#0d111a] flex justify-center print:p-0 print:bg-white">
-          <div id="certificate-root" className="w-full max-w-[900px] print:max-w-none relative" style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(240, 243, 248, 0.8) 0%, rgba(255, 255, 255, 1) 100%), linear-gradient(135deg, rgba(200, 160, 80, 0.03) 25%, transparent 25%), linear-gradient(225deg, rgba(200, 160, 80, 0.03) 25%, transparent 25%), linear-gradient(45deg, rgba(200, 160, 80, 0.03) 25%, transparent 25%), linear-gradient(315deg, rgba(200, 160, 80, 0.03) 25%, transparent 25%)', backgroundPosition: '0 0, 20px 0, 20px -20px, 0px 20px, 0px 0px', backgroundSize: '100% 100%, 40px 40px, 40px 40px, 40px 40px, 40px 40px' }}>
+          {certificate.certificateImageUrl ? (
+            <div id="certificate-root" className="w-full max-w-[900px] print:max-w-none relative rounded-2xl overflow-hidden shadow-2xl border border-[#d4af37]/40">
+              <img
+                src={certificate.certificateImageUrl}
+                alt={`شهادة ${certificate.studentName}`}
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          ) : (
+            <div id="certificate-root" className="w-full max-w-[900px] print:max-w-none relative" style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(240, 243, 248, 0.8) 0%, rgba(255, 255, 255, 1) 100%), linear-gradient(135deg, rgba(200, 160, 80, 0.03) 25%, transparent 25%), linear-gradient(225deg, rgba(200, 160, 80, 0.03) 25%, transparent 25%), linear-gradient(45deg, rgba(200, 160, 80, 0.03) 25%, transparent 25%), linear-gradient(315deg, rgba(200, 160, 80, 0.03) 25%, transparent 25%)', backgroundPosition: '0 0, 20px 0, 20px -20px, 0px 20px, 0px 0px', backgroundSize: '100% 100%, 40px 40px, 40px 40px, 40px 40px, 40px 40px' }}>
             
             {/* Student Name - Prominent Position */}
             <div className="text-center my-8">
@@ -249,6 +258,7 @@ export const CertificateViewerModal: React.FC<CertificateViewerModalProps> = ({
             </div>
 
           </div>
+          )}
         </div>
 
         {/* Modal Bottom Details Banner */}

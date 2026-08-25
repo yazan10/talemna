@@ -159,8 +159,11 @@ export interface CertificateRecord {
   courseId: CourseTier | string;
   courseTitle: string;
   issueDate: string;
+  startDate?: string;
+  completionDate?: string;
   grade: 'ممتاز مع مرتبة الشرف' | 'امتياز' | 'جيد جداً مرتفع' | string;
   percentageScore?: number; // e.g. 95 (المعدل المئوي للطالب)
+  certificateImageUrl?: string; // Custom uploaded or generated design snapshot
   deliveryType?: 'digital_pdf' | 'printed_hardcopy'; // PDF مجاني vs مطبوع بـ 120 شيكل
   deliveryAddress?: string;
   deliveryCity?: string;
@@ -274,6 +277,8 @@ export interface StudentProfile {
   status: StudentStatus;
   grade?: 'ممتاز مع مرتبة الشرف' | 'امتياز' | 'جيد جداً مرتفع';
   certificateCode?: string;
+  certificateImageUrl?: string;
+  graduationDate?: string;
   
   // Financial & Installment Info
   billingType?: 'cash' | 'installment'; // كاش أو تقسيط

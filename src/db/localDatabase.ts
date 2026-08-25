@@ -134,7 +134,7 @@ const INITIAL_POSTS: AcademyPost[] = [
     author: 'يزن السلاق',
     authorRole: 'المشرف العام والمحاضر المعتمد',
     publishedAt: new Date().toISOString().split('T')[0],
-    likesCount: 12,
+    likesCount: 0,
     tags: ['دورات', 'سوفت وير', 'فلسطين', 'تسجيل'],
   },
   {
@@ -146,7 +146,7 @@ const INITIAL_POSTS: AcademyPost[] = [
     author: 'يزن السلاق',
     authorRole: 'خبير برمجة وصيانة الهواتف',
     publishedAt: new Date().toISOString().split('T')[0],
-    likesCount: 8,
+    likesCount: 0,
     tags: ['Xiaomi', 'Samsung', 'FRP', 'Bootloader'],
   },
 ];
@@ -231,7 +231,7 @@ const INITIAL_CUSTOM_PACKAGES: CustomCoursePackage[] = [
     ],
     instructor: 'يزن السلاق',
     isPublished: true,
-    enrollmentCount: 14,
+    enrollmentCount: 0,
     createdAt: '2026-08-01',
   },
   {
@@ -252,7 +252,7 @@ const INITIAL_CUSTOM_PACKAGES: CustomCoursePackage[] = [
     ],
     instructor: 'يزن السلاق',
     isPublished: true,
-    enrollmentCount: 22,
+    enrollmentCount: 0,
     createdAt: '2026-08-10',
   },
   {
@@ -273,7 +273,7 @@ const INITIAL_CUSTOM_PACKAGES: CustomCoursePackage[] = [
     ],
     instructor: 'يزن السلاق',
     isPublished: true,
-    enrollmentCount: 19,
+    enrollmentCount: 0,
     createdAt: '2026-08-15',
   },
 ];
@@ -1411,7 +1411,7 @@ ${portalUrl}
       .split(' ')
       .map(word => word.charCodeAt(0))
       .reduce((acc, val) => acc + val, 0);
-    certCode = `YSM-${String(nameHash % 900 + 100).padStart(3, '0')}`;
+    const certCode = `YSM-${String(nameHash % 900 + 100).padStart(3, '0')}`;
 
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://yazansallaq.com';
     const verifyUrl = `${origin}/?cert=${certCode}`;
@@ -1458,9 +1458,107 @@ ${portalUrl}
         certificateCode: certCode,
         status: 'graduated',
         grade: (data.grade as any) || 'ممتاز مع مرتبة الشرف',
+        graduationDate: data.issueDate || new Date().toISOString().split('T')[0],
       });
     }
 
+    this.triggerCloudSync();
+    return newCert;
+  },
+
+  // Direct Generation & Attachment to Student Profile
+  generateAndAttachStudentCertificate(data: {
+    studentId?: string;
+    studentName: string;
+    courseId: CourseTier | string;
+    courseTitle: string;
+    startDate?: string;
+    completionDate?: string;
+    issueDate?: string;
+    grade?: string;
+    percentageScore?: number;
+    customCode?: string;
+    studentCountry?: string;
+    certificateImageUrl?: string;
+    trainingHours?: number;
+    lecturesCount?: number;
+  }): CertificateRecord {
+    const existingCerts = this.getCertificates();
+    const isComprehensive = data.courseId === 'comprehensive' || data.courseTitle.includes('الشاملة');
+    const isNetworkUnlock = data.courseId === 'network-unlock' || data.courseTitle.includes('قفل شبكة');
+
+    // Determine final certificate code
+    let certCode = data.customCode ? sanitizePlainString(data.customCode).trim() : '';
+    if (!certCode) {
+      if (data.studentId && data.studentId.startsWith('YSM-')) {
+        certCode = data.studentId;
+      } else {
+        const nameHash = sanitizePlainString(data.studentName)
+          .split(' ')
+          .map((word) => word.charCodeAt(0))
+          .reduce((acc, val) => acc + val, 0);
+        certCode = `YSM-${String((nameHash % 900) + 100).padStart(3, '0')}`;
+      }
+    }
+
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://yazansallaq.com';
+    const verifyUrl = `${origin}/?cert=${certCode}`;
+
+    const newCert: CertificateRecord = {
+      id: `cert-${Date.now()}`,
+      certificateCode: certCode,
+      studentId: data.studentId || certCode,
+      studentName: sanitizePlainString(data.studentName),
+      courseId: data.courseId,
+      trackId: data.courseId,
+      courseTitle: sanitizePlainString(data.courseTitle),
+      issueDate: data.issueDate || new Date().toISOString().split('T')[0],
+      startDate: data.startDate,
+      completionDate: data.completionDate,
+      grade: data.grade || 'ممتاز مع مرتبة الشرف',
+      percentageScore: data.percentageScore || 95,
+      certificateImageUrl: data.certificateImageUrl,
+      deliveryType: 'digital_pdf',
+      instructor: 'يزن السلاق (Yazan Al-Salaq)',
+      studentCountry: sanitizePlainString(data.studentCountry) || 'فلسطين',
+      trainingHours: data.trainingHours || (isNetworkUnlock ? 8 : isComprehensive ? 45 : 12),
+      lecturesCount: data.lecturesCount || (isNetworkUnlock ? 4 : isComprehensive ? 18 : 6),
+      totalHours: data.trainingHours || (isNetworkUnlock ? 8 : isComprehensive ? 45 : 12),
+      totalLectures: data.lecturesCount || (isNetworkUnlock ? 4 : isComprehensive ? 18 : 6),
+      systemsCovered: 'Android - HyperOS - iOS & All SoC Processors',
+      credentialQr: `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(verifyUrl)}`,
+      isApprovedByAdmin: true,
+      approvedAt: new Date().toISOString(),
+    };
+
+    // Filter out existing certificate with the same code or same student name/course
+    const filtered = existingCerts.filter(
+      (c) => c.certificateCode.toLowerCase() !== certCode.toLowerCase() &&
+             !(c.studentName.toLowerCase() === newCert.studentName.toLowerCase() && c.courseId === newCert.courseId)
+    );
+    const updated = [newCert, ...filtered];
+
+    try {
+      localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify(updated));
+    } catch {}
+
+    // Update target student profile immediately
+    const student = data.studentId
+      ? this.getStudentById(data.studentId)
+      : this.findStudentByNameOrPhone(data.studentName);
+
+    if (student) {
+      this.updateStudent(student.studentId, {
+        certificateCode: certCode,
+        status: 'graduated',
+        grade: (data.grade as any) || 'ممتاز مع مرتبة الشرف',
+        graduationDate: data.completionDate || data.issueDate || new Date().toISOString().split('T')[0],
+        startDate: data.startDate || student.startDate,
+        certificateImageUrl: data.certificateImageUrl || student.certificateImageUrl,
+      });
+    }
+
+    this.triggerCloudSync();
     return newCert;
   },
 
@@ -1469,9 +1567,79 @@ ${portalUrl}
     const updated = existing.filter((c) => c.id !== id);
     try {
       localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify(updated));
+      this.triggerCloudSync();
       return true;
     } catch {
       return false;
+    }
+  },
+
+  // -------------------------------------------------------------
+  // CLOUD DATABASE & CROSS-DEVICE SYNCHRONIZATION ENGINE
+  // -------------------------------------------------------------
+  getAllDatabaseSnapshot(): Record<string, any> {
+    const snapshot: Record<string, any> = {};
+    Object.entries(STORAGE_KEYS).forEach(([name, key]) => {
+      try {
+        const item = localStorage.getItem(key);
+        if (item) {
+          snapshot[name] = JSON.parse(item);
+        }
+      } catch {}
+    });
+    return snapshot;
+  },
+
+  loadDatabaseSnapshot(snapshot: Record<string, any>): void {
+    if (!snapshot || typeof snapshot !== 'object') return;
+    Object.entries(STORAGE_KEYS).forEach(([name, key]) => {
+      if (snapshot[name] !== undefined) {
+        try {
+          localStorage.setItem(key, JSON.stringify(snapshot[name]));
+        } catch {}
+      }
+    });
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('yazan-cloud-db-updated'));
+    }
+  },
+
+  async triggerCloudSync(): Promise<{ success: boolean; message: string }> {
+    if (typeof window === 'undefined') return { success: false, message: 'SSR environment' };
+    try {
+      const snapshot = this.getAllDatabaseSnapshot();
+      const res = await fetch('/api/db', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(snapshot),
+      });
+      if (res.ok) {
+        return { success: true, message: 'تمت المزامنة السحابية بنجاح' };
+      }
+    } catch {
+      // Offline fallback
+    }
+    return { success: false, message: 'حفظ محلي (سيتم المزامنة عند الاتصال)' };
+  },
+
+  async syncWithCloudBackend(): Promise<{ success: boolean; message: string; updated?: boolean }> {
+    if (typeof window === 'undefined') return { success: false, message: 'SSR' };
+    try {
+      // 1. Pull latest data from shared cloud
+      const getRes = await fetch('/api/db', { method: 'GET' });
+      if (getRes.ok) {
+        const json = await getRes.json();
+        if (json.success && json.data && Object.keys(json.data).length > 0) {
+          this.loadDatabaseSnapshot(json.data);
+          return { success: true, message: 'تم استرداد وتحديث البيانات من السيرفر السحابي المشترك', updated: true };
+        }
+      }
+
+      // If server was empty, push current snapshot
+      const pushRes = await this.triggerCloudSync();
+      return pushRes;
+    } catch (e: any) {
+      return { success: false, message: e?.message || 'تعذر الاتصال بالسيرفر' };
     }
   },
 
@@ -2150,38 +2318,40 @@ ${portalUrl}
     const totalRemainingDebts = students.reduce((sum, s) => sum + Math.max(0, (s.totalFee || 0) - (s.paidAmount || 0)), 0);
     const totalRevenue = students.reduce((sum, s) => sum + (s.totalFee || 0), 0);
 
-    const baseVisitors = Math.max(480, 520 + students.length * 15 + submissions.length * 8 + consultations.length * 12);
-    const pageViews = baseVisitors * 4 + 140;
+    const hasData = students.length > 0 || submissions.length > 0 || consultations.length > 0 || rawEvents.length > 0;
+    const baseVisitors = hasData ? (students.length * 12 + submissions.length * 5 + consultations.length * 8 + rawEvents.length * 2) : 0;
+    const pageViews = baseVisitors * 3;
 
     return {
       totalVisitors: baseVisitors,
-      todayVisitors: Math.round(baseVisitors * 0.18),
+      todayVisitors: Math.round(baseVisitors * 0.2),
       pageViews,
       deviceBreakdown: {
-        mobile: 68,
-        desktop: 27,
-        tablet: 5,
+        mobile: hasData ? 70 : 0,
+        desktop: hasData ? 25 : 0,
+        tablet: hasData ? 5 : 0,
       },
-      topLocations: [
-        { name: 'جنين وقراها', count: 184, percentage: 38 },
-        { name: 'نابلس والوسط', count: 120, percentage: 25 },
-        { name: 'رام الله والقدس', count: 85, percentage: 18 },
-        { name: 'طولكرم وقلقيلية', count: 52, percentage: 11 },
-        { name: 'الخليل وبيت لحم', count: 39, percentage: 8 },
-      ],
+      topLocations: hasData
+        ? [
+            { name: 'جنين وقراها', count: Math.round(baseVisitors * 0.4), percentage: 40 },
+            { name: 'نابلس والوسط', count: Math.round(baseVisitors * 0.3), percentage: 30 },
+            { name: 'رام الله والقدس', count: Math.round(baseVisitors * 0.2), percentage: 20 },
+            { name: 'باقي المناطق', count: Math.round(baseVisitors * 0.1), percentage: 10 },
+          ]
+        : [],
       funnelSteps: [
-        { step: 'زيارة الصفحة الرئيسية واستعراض المحاور', count: baseVisitors, conversion: 100 },
-        { step: 'تشغيل محاكي البرامج ومختبر الأعطال', count: Math.round(baseVisitors * 0.65), conversion: 65 },
-        { step: 'فحص الشهادة أو الدخول لبوابة الطالب', count: Math.round(baseVisitors * 0.42), conversion: 42 },
-        { step: 'تقديم طلب تسجيل أو استشارة أو حجز دورة', count: Math.round(baseVisitors * 0.24), conversion: 24 },
-        { step: 'الاعتماد النهائي وسداد الرسوم', count: students.length, conversion: Math.round((students.length / Math.max(1, baseVisitors)) * 100) || 12 },
+        { step: 'زيارة الصفحة الرئيسية واستعراض المحاور', count: baseVisitors, conversion: hasData ? 100 : 0 },
+        { step: 'تشغيل محاكي البرامج ومختبر الأعطال', count: Math.round(baseVisitors * 0.6), conversion: hasData ? 60 : 0 },
+        { step: 'فحص الشهادة أو الدخول لبوابة الطالب', count: Math.round(baseVisitors * 0.4), conversion: hasData ? 40 : 0 },
+        { step: 'تقديم طلب تسجيل أو استشارة أو حجز دورة', count: Math.round(baseVisitors * 0.2), conversion: hasData ? 20 : 0 },
+        { step: 'الاعتماد النهائي وسداد الرسوم', count: students.length, conversion: baseVisitors > 0 ? Math.round((students.length / baseVisitors) * 100) : 0 },
       ],
       actionClicks: [
-        { action: 'نقرات زر واتساب المباشر', count: 142 + consultations.length },
-        { action: 'دخول بوابة الطالب', count: 98 + students.length * 3 },
-        { action: 'تشغيل محاكي بوكسات السوفت وير', count: 215 },
-        { action: 'طلب استشارة مجانية', count: consultations.length + 18 },
-        { action: 'بدء الاختبار التقييمي النهائي', count: submissions.length + 35 },
+        { action: 'نقرات زر واتساب المباشر', count: consultations.length },
+        { action: 'دخول بوابة الطالب', count: students.length * 2 },
+        { action: 'تشغيل محاكي بوكسات السوفت وير', count: Math.round(baseVisitors * 0.5) },
+        { action: 'طلب استشارة مجانية', count: consultations.length },
+        { action: 'بدء الاختبار التقييمي النهائي', count: submissions.length },
       ],
       revenueSummary: {
         totalRevenue,
@@ -2189,11 +2359,7 @@ ${portalUrl}
         installmentsRemaining: totalRemainingDebts,
         overdueDebts: students.filter(s => s.isBanned || s.status === 'banned').reduce((sum, s) => sum + Math.max(0, (s.totalFee || 0) - (s.paidAmount || 0)), 0),
       },
-      eventLog: rawEvents.length > 0 ? rawEvents : [
-        { id: 'ev-1', eventType: 'تسجيل دخول بوابة الطالب', details: 'طالب سجل دخوله بنجاح لمتابعة الحضور', timestamp: new Date().toISOString(), location: 'جنين' },
-        { id: 'ev-2', eventType: 'توليد فاتورة مالية', details: 'تم استخراج فاتورة رسمية بنظام التقسيط', timestamp: new Date(Date.now() - 15 * 60000).toISOString(), location: 'نابلس' },
-        { id: 'ev-3', eventType: 'تأكيد الحضور', details: 'تأكيد حضور إلكتروني للشعبة (أ)', timestamp: new Date(Date.now() - 45 * 60000).toISOString(), location: 'رام الله' },
-      ],
+      eventLog: rawEvents,
     };
   },
 
@@ -2215,9 +2381,30 @@ ${portalUrl}
     localStorage.setItem(STORAGE_KEYS.CONSULTATIONS, JSON.stringify(cons));
   },
 
+  zeroAllAcademyData(): void {
+    // Clear all dynamic entries
+    localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.CERTIFICATES, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.CERTIFICATE_REQUESTS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.ATTENDANCE, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.ATTENDANCE_SESSIONS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.CONSULTATIONS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.CUSTOM_ORDERS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.SUPPORT_TICKETS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.REVIEWS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.EXAM_SUBMISSIONS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.INVOICES, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.ANALYTICS_EVENTS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(INITIAL_STATS));
+    
+    // Sync with cloud backend
+    this.triggerCloudSync().catch(() => {});
+  },
+
   factoryResetAll(): void {
     Object.values(STORAGE_KEYS).forEach((key) => {
       localStorage.removeItem(key);
     });
+    this.triggerCloudSync().catch(() => {});
   },
 };
