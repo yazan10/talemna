@@ -10,22 +10,29 @@ const TEMPLATES_KEY = 'yazan_academy_cert_templates_v1';
 export type CertTemplateMap = Partial<Record<CourseTier | string, string>>;
 
 export const CERT_TEMPLATE_LABELS: Record<string, string> = {
-  comprehensive: 'الدورة الشاملة',
-  fundamentals: 'دورة الأساسيات',
-  'network-unlock': 'فك قفل الشبكات',
+  comprehensive: 'الدورة التدريبية الشاملة (القالب الملكي الذهبي والأسود)',
+  fundamentals: 'دورة الأساسيات (القالب الملكي الذهبي والأسود)',
+  'network-unlock': 'فك قفل الشبكات (القالب الملكي الذهبي والأسود)',
 };
+
+export const DEFAULT_BLACKGOLD_TEMPLATE_URL = '/certificate-template-blackgold.svg';
 
 export function getCertTemplates(): CertTemplateMap {
   try {
     const raw = localStorage.getItem(TEMPLATES_KEY);
     if (raw) return JSON.parse(raw);
   } catch {}
-  // القالب الافتراضي للدورة الشاملة
-  return { comprehensive: '/certificate-template-comprehensive.png' };
+  // القالب الافتراضي للدورات هو القالب الملكي الذهبي والأسود الحديث
+  return {
+    comprehensive: DEFAULT_BLACKGOLD_TEMPLATE_URL,
+    fundamentals: DEFAULT_BLACKGOLD_TEMPLATE_URL,
+    'network-unlock': DEFAULT_BLACKGOLD_TEMPLATE_URL,
+  };
 }
 
-export function getCertTemplate(courseId: string): string | undefined {
-  return getCertTemplates()[courseId];
+export function getCertTemplate(courseId: string): string {
+  const templates = getCertTemplates();
+  return templates[courseId] || DEFAULT_BLACKGOLD_TEMPLATE_URL;
 }
 
 export function saveCertTemplate(courseId: string, dataUrl: string): void {

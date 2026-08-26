@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Play, Video, Sparkles, CheckCircle2, Shield, Smartphone, Cpu, Layers, ExternalLink } from 'lucide-react';
-import { HeroVideoConfig } from '../types';
+import { HeroVideoConfig, MobileAppConfig } from '../types';
 import { localDb } from '../db/localDatabase';
+import { VideoPlayPauseToggle } from './VideoPlayPauseToggle';
+import { DiscountOfferButton } from './DiscountOfferButton';
 
 interface HeroVideoSectionProps {
   config?: HeroVideoConfig;
@@ -15,6 +17,9 @@ export const HeroVideoSection: React.FC<HeroVideoSectionProps> = ({
   onOpenEnroll,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [appConfig, setAppConfig] = useState<MobileAppConfig>(() => localDb.getMobileAppsConfig());
+
   const config = passedConfig || localDb.getHeroVideo() || {
     enabled: true,
     title: 'مقدمة وشرح محاور دورات سوفت وير الموبايل',
@@ -26,9 +31,24 @@ export const HeroVideoSection: React.FC<HeroVideoSectionProps> = ({
     showInHero: true,
   };
 
+  useEffect(() => {
+    setAppConfig(localDb.getMobileAppsConfig());
+  }, []);
+
   if (!config || !config.enabled || !config.showInHero) {
     return null;
   }
+
+  const handleTogglePlay = (playState: boolean) => {
+    setIsPlaying(playState);
+    if (videoRef.current) {
+      if (playState) {
+        videoRef.current.play().catch(() => {});
+      } else {
+        videoRef.current.pause();
+      }
+    }
+  };
 
   // Parse YouTube URL to embed format if applicable
   const getYouTubeEmbedUrl = (url?: string) => {
@@ -66,7 +86,7 @@ export const HeroVideoSection: React.FC<HeroVideoSectionProps> = ({
         <div className="absolute -top-12 right-1/4 w-48 sm:w-80 h-48 sm:h-80 bg-[#0066cc]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-12 left-1/4 w-40 sm:w-64 h-40 sm:h-64 bg-[#00a2ff]/10 rounded-full blur-3xl pointer-events-none" />
 
-        {/* Section Header: Optimized for Mobile & Desktop */}
+        {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 mb-4 sm:mb-6 relative z-10">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#0066cc]/15 border border-[#0066cc]/30 text-[#4da6ff] text-[11px] sm:text-xs font-bold font-mono">
@@ -84,17 +104,19 @@ export const HeroVideoSection: React.FC<HeroVideoSectionProps> = ({
             </p>
           </div>
 
-          {onOpenAdminConfig && (
-            <button
-              onClick={onOpenAdminConfig}
-              className="self-start sm:self-auto text-[11px] sm:text-xs px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 transition-all font-bold shrink-0"
-            >
-              إدارة الفيديو
-            </button>
-          )}
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            {onOpenAdminConfig && (
+              <button
+                onClick={onOpenAdminConfig}
+                className="text-[11px] sm:text-xs px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 transition-all font-bold shrink-0"
+              >
+                إدارة الفيديو
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* Video Player Frame: Mobile Optimized with Exact Proportions */}
+        {/* Video Player Frame */}
         <div className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-black/90 border border-white/15 shadow-2xl flex items-center justify-center group">
           {hasVideoSource ? (
             config.sourceType === 'youtube' ? (
@@ -106,19 +128,35 @@ export const HeroVideoSection: React.FC<HeroVideoSectionProps> = ({
                 allowFullScreen
               />
             ) : (
-              <video
-                src={config.videoData}
-                controls
-                poster={config.posterImage}
-                className="w-full h-full object-contain bg-black"
-                playsInline
-                preload="metadata"
-              />
+              <div className="relative w-full h-full flex items-center justify-center">
+                <video
+                  ref={videoRef}
+                  src={config.videoData}
+                  poster={config.posterImage}
+                  className="w-full h-full object-contain bg-black"
+                  playsInline
+                  preload="metadata"
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onClick={() => handleTogglePlay(!isPlaying)}
+                />
+
+                {/* Animated Play / Pause Control Overlay */}
+                <div className="absolute bottom-4 left-4 z-20 bg-black/60 backdrop-blur-md p-2 rounded-2xl border border-white/10 shadow-lg flex items-center gap-2">
+                  <VideoPlayPauseToggle
+                    isPlaying={isPlaying}
+                    onToggle={handleTogglePlay}
+                    size={28}
+                  />
+                  <span className="text-[11px] text-white font-bold pl-1">
+                    {isPlaying ? 'إيقاف' : 'تشغيل'}
+                  </span>
+                </div>
+              </div>
             )
           ) : (
-            /* Dedicated Video Frame Placeholder - Clean Visual for Video Playback Only */
+            /* Dedicated Video Frame Placeholder */
             <div className="relative inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-black">
-              {/* Play Badge Icon */}
               <div className="relative">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0066cc]/30 border-2 border-[#0066cc] flex items-center justify-center text-[#4da6ff] shadow-[0_0_30px_rgba(0,102,204,0.6)] group-hover:scale-110 transition-transform">
                   <Play className="w-7 h-7 sm:w-9 sm:h-9 fill-current -translate-x-0.5" />
@@ -127,6 +165,28 @@ export const HeroVideoSection: React.FC<HeroVideoSectionProps> = ({
             </div>
           )}
         </div>
+
+        {/* Action Bar / Offer Section below Video */}
+        {appConfig.offerDrawerEnabled && (
+          <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-right">
+              <span className="text-xs font-black text-white flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-lime-400" />
+                <span>عرض لفترة محدودة على جميع مسارات السوفت وير:</span>
+              </span>
+              <p className="text-[11px] text-gray-400 font-bold">
+                استخدم كود الخصم <code className="text-lime-400 font-mono px-1 py-0.5 bg-black/40 rounded">{appConfig.offerCouponCode}</code> عند التسجيل
+              </p>
+            </div>
+
+            <DiscountOfferButton
+              topText={appConfig.offerTopDrawerText}
+              bottomText={appConfig.offerBottomDrawerText}
+              buttonText={appConfig.offerText}
+              onClick={onOpenEnroll}
+            />
+          </div>
+        )}
 
       </div>
     </section>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Download,
   X,
@@ -20,6 +20,9 @@ import {
   RefreshCw,
   Sparkles,
 } from 'lucide-react';
+import { localDb } from '../db/localDatabase';
+import { GooglePlayButton, MicrosoftStoreButton } from './AppStoreButtons';
+import { MobileAppConfig } from '../types';
 
 interface DownloadsModalProps {
   isOpen: boolean;
@@ -181,11 +184,21 @@ export const OFFICIAL_DOWNLOADS: DownloadItem[] = [
 ];
 
 export const DownloadsModal: React.FC<DownloadsModalProps> = ({ isOpen, onClose }) => {
+  const [downloadsList, setDownloadsList] = useState<DownloadItem[]>(() => localDb.getDownloads());
+  const [appsConfig, setAppsConfig] = useState<MobileAppConfig>(() => localDb.getMobileAppsConfig());
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [downloadProgress, setDownloadProgress] = useState<number>(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setDownloadsList(localDb.getDownloads());
+      setAppsConfig(localDb.getMobileAppsConfig());
+    }
+  }, [isOpen]);
+
 
   if (!isOpen) return null;
 
@@ -197,10 +210,12 @@ export const DownloadsModal: React.FC<DownloadsModalProps> = ({ isOpen, onClose 
     { id: 'apple', label: 'آبل iOS' },
     { id: 'qualcomm', label: 'كوالكوم' },
     { id: 'mtk', label: 'ميديا تيك' },
+    { id: 'servers', label: 'سيرفرات الفك' },
+    { id: 'tools', label: 'أدوات وبرامج' },
     { id: 'guides', label: 'مخططات وكتيبات' },
   ];
 
-  const filteredItems = OFFICIAL_DOWNLOADS.filter((item) => {
+  const filteredItems = downloadsList.filter((item) => {
     const matchesSearch =
       item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -292,6 +307,38 @@ export const DownloadsModal: React.FC<DownloadsModalProps> = ({ isOpen, onClose 
             <X className="w-4 h-4" />
           </button>
         </div>
+
+        {/* App Store Buttons Banner if enabled */}
+        {(appsConfig.showPlayStore || appsConfig.showMicrosoftStore) && (
+          <div className="px-4 py-3 bg-gradient-to-r from-[#0d121c] via-[#161d2b] to-[#0d121c] border-b border-[#2c2c2e] flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="text-right">
+              <span className="text-xs font-black text-white flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <span>تطبيقات الأكاديمية الرسمية:</span>
+              </span>
+              <p className="text-[11px] text-gray-400 font-bold">
+                حمّل التطبيق للأندرويد أو الويندوز لمتابعة الورشة وتشغيل الأدوات
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {appsConfig.showPlayStore && (
+                <GooglePlayButton
+                  url={appsConfig.playStoreUrl}
+                  status={appsConfig.playStoreStatus}
+                  version={appsConfig.playStoreVersion}
+                  darkTheme={true}
+                />
+              )}
+              {appsConfig.showMicrosoftStore && (
+                <MicrosoftStoreButton
+                  url={appsConfig.microsoftStoreUrl}
+                  status={appsConfig.microsoftStoreStatus}
+                  version={appsConfig.microsoftStoreVersion}
+                />
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Filter and Search Bar */}
         <div className="p-4 bg-[#18181a] border-b border-[#2c2c2e] space-y-3">

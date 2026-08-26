@@ -26,6 +26,8 @@ import {
   StudentInvoice,
   PlatformAnalytics,
   CustomCoursePackage,
+  DownloadItem,
+  MobileAppConfig,
 } from '../types';
 import { safeJsonParse, sanitizePlainString, securityRateLimiter } from '../utils/security';
 
@@ -193,9 +195,28 @@ const INITIAL_SETTINGS: SystemSettings = {
       active: true,
     },
   ],
+  mobileAppsConfig: {
+    showPlayStore: true,
+    playStoreStatus: 'in_development',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yazansalaq.academy',
+    playStoreVersion: 'v2.4.0 (2026)',
+
+    showMicrosoftStore: true,
+    microsoftStoreStatus: 'in_development',
+    microsoftStoreUrl: 'https://apps.microsoft.com/detail/yazan-software-academy',
+    microsoftStoreVersion: 'v1.8.2 Windows x64',
+
+    offerDrawerEnabled: true,
+    offerText: 'احصل على خصم التسجيل 25%',
+    offerTopDrawerText: 'ينتهي العرض خلال...',
+    offerBottomDrawerText: '...8 ساعات متبقية',
+    offerDiscountPercent: 25,
+    offerCouponCode: 'YAZAN2026',
+  },
   securityShieldEnabled: true,
   antiInspectEnabled: true,
 };
+
 
 const INITIAL_STATS: AcademyStats = {
   totalGraduates: 0,
@@ -297,6 +318,7 @@ const STORAGE_KEYS = {
   INVOICES: 'yazan_academy_v4_invoices',
   CUSTOM_PACKAGES: 'yazan_academy_v4_custom_packages',
   ANALYTICS_EVENTS: 'yazan_academy_v4_analytics_events',
+  DOWNLOADS: 'yazan_academy_v4_downloads',
 };
 
 let cloudSyncTimer: any = null;
@@ -326,6 +348,10 @@ export const localDb = {
           customSections: parsed.customSections && parsed.customSections.length > 0 ? parsed.customSections : ['أ', 'ب', 'ج'],
           dynamicLinks: parsed.dynamicLinks || INITIAL_SETTINGS.dynamicLinks,
           dynamicFeatures: parsed.dynamicFeatures || INITIAL_SETTINGS.dynamicFeatures,
+          mobileAppsConfig: {
+            ...INITIAL_SETTINGS.mobileAppsConfig,
+            ...(parsed.mobileAppsConfig || {}),
+          },
         };
       }
     } catch {
@@ -442,6 +468,37 @@ export const localDb = {
     this.updateSettings({ dynamicFeatures: updated });
     return true;
   },
+
+  // Mobile & Desktop Apps Config
+  getMobileAppsConfig(): MobileAppConfig {
+    const settings = this.getSettings();
+    return (
+      settings.mobileAppsConfig || {
+        showPlayStore: true,
+        playStoreStatus: 'in_development',
+        playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yazansalaq.academy',
+        playStoreVersion: 'v2.4.0 (2026)',
+        showMicrosoftStore: true,
+        microsoftStoreStatus: 'in_development',
+        microsoftStoreUrl: 'https://apps.microsoft.com/detail/yazan-software-academy',
+        microsoftStoreVersion: 'v1.8.2 Windows x64',
+        offerDrawerEnabled: true,
+        offerText: 'احصل على خصم التسجيل 25%',
+        offerTopDrawerText: 'ينتهي العرض خلال...',
+        offerBottomDrawerText: '...8 ساعات متبقية',
+        offerDiscountPercent: 25,
+        offerCouponCode: 'YAZAN2026',
+      }
+    );
+  },
+
+  updateMobileAppsConfig(config: Partial<MobileAppConfig>): MobileAppConfig {
+    const current = this.getMobileAppsConfig();
+    const updated: MobileAppConfig = { ...current, ...config };
+    this.updateSettings({ mobileAppsConfig: updated });
+    return updated;
+  },
+
 
   // Quizzes & Exams Management
   getExams(): CourseExam[] {
@@ -2443,6 +2500,197 @@ ${portalUrl}
     
     // Sync with cloud backend
     this.triggerCloudSync().catch(() => {});
+  },
+
+  // ==========================================
+  // DOWNLOADS & TOOLS CENTER
+  // ==========================================
+  getDownloads(): DownloadItem[] {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEYS.DOWNLOADS);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // fallback
+    }
+    // Default initial list
+    return [
+      {
+        id: 'samsung-drivers-v17',
+        name: 'Samsung Mobile USB Drivers Official',
+        category: 'drivers',
+        categoryLabel: 'تعريفات سامسونج',
+        version: 'v1.7.59.0 (Latest 2026)',
+        fileSize: '35.4 MB',
+        releaseDate: '2026',
+        description: 'حزمة تعريفات سامسونج الرسمية الشاملة لجميع أجهزة Galaxy في وضع Download Mode و MTP.',
+        directUrl: 'https://developer.samsung.com/android-usb-driver',
+        officialSource: 'Samsung Developer Official',
+        sha256: 'a8f4c391be02d8479e43b6791240c98f',
+        iconType: 'smartphone',
+        popular: true,
+        downloadsCount: 1420,
+      },
+      {
+        id: 'odin3-v314',
+        name: 'Odin3 Flash Tool Official',
+        category: 'samsung',
+        categoryLabel: 'سامسونج',
+        version: 'v3.14.4 (Patched & Clean)',
+        fileSize: '3.2 MB',
+        releaseDate: '2026',
+        description: 'الأداة الرسمية لتفليش رومات سامسونج الرسمية المكونة من 4 أو 5 ملفات (BL, AP, CP, CSC, HOME_CSC).',
+        directUrl: 'https://odindownload.com/',
+        officialSource: 'Odin Official Platform',
+        sha256: '98d348a1c9fe801bb3644df1359c2794',
+        iconType: 'zap',
+        popular: true,
+        downloadsCount: 2380,
+      },
+      {
+        id: 'qualcomm-hsusb-9008',
+        name: 'Qualcomm HS-USB QDLoader 9008 Driver',
+        category: 'qualcomm',
+        categoryLabel: 'كوالكوم',
+        version: 'v2.1.3.0 (x64 / x86 Signed)',
+        fileSize: '18.6 MB',
+        releaseDate: '2026',
+        description: 'تعريف وضع الطوارئ EDL 9008 لإنعاش الأجهزة الميتة وتفليش الهارد بريك عبر Test Point.',
+        directUrl: 'https://qualcommdrivers.com/download/qualcomm-hs-usb-qdloader-9008-driver-64-bit',
+        officialSource: 'Qualcomm Certified',
+        sha256: '64e81fa438dc208b88f343a4e9b987b1',
+        iconType: 'cpu',
+        popular: true,
+        downloadsCount: 1890,
+      },
+      {
+        id: 'xiaomi-miflash-2026',
+        name: 'Xiaomi Mi Flash Tool & Fastboot Driver',
+        category: 'xiaomi',
+        categoryLabel: 'شاومي & HyperOS',
+        version: 'v20200314 Portable',
+        fileSize: '68.2 MB',
+        releaseDate: '2026',
+        description: 'أداة تفليش رومات Fastboot الرسمية لهواتف شاومي، ريدمي، وبوكو بنظام MIUI و HyperOS.',
+        directUrl: 'https://xiaomiflashtool.com/',
+        officialSource: 'Xiaomi Official Tools',
+        sha256: '77ac90184b2389d4ee44541ff91b29a0',
+        iconType: 'zap',
+        popular: true,
+        downloadsCount: 1650,
+      },
+      {
+        id: 'apple-3utools-v3',
+        name: '3uTools All-in-One iOS Suite',
+        category: 'apple',
+        categoryLabel: 'آبل iOS',
+        version: 'v3.05 (Multilingual)',
+        fileSize: '115.0 MB',
+        releaseDate: '2026',
+        description: 'الأداة الأشمل لفحص بطاريات آيفون، تقارير الصيانة والقطع الأصلية، وتفليش iOS في وضعي DFU و Recovery.',
+        directUrl: 'http://www.3u.com/',
+        officialSource: '3uTools Official Center',
+        sha256: '55bc11283c79a9b231998492aa1cbb43',
+        iconType: 'apple',
+        popular: true,
+        downloadsCount: 3100,
+      },
+      {
+        id: 'mtk-vcom-libusb',
+        name: 'MediaTek MTK Auto Installer & LibUSB Filter',
+        category: 'mtk',
+        categoryLabel: 'ميديا تيك',
+        version: 'v5.2308 + LibUSB 1.2.6',
+        fileSize: '42.1 MB',
+        releaseDate: '2026',
+        description: 'تعريفات معالجات Helio و Dimensity مع فلتر تجاوز حماية SLA / DAA لتخطي FRP وتفليش BROM.',
+        directUrl: 'https://androidmtk.com/download-mtk-usb-all-drivers',
+        officialSource: 'MediaTek Dev Portal',
+        sha256: '12ef490a03bb4923485771ab415fce99',
+        iconType: 'cpu',
+        popular: true,
+        downloadsCount: 1720,
+      },
+      {
+        id: 'sp-flash-tool-v5',
+        name: 'SP Flash Tool (Smart Phone Flash Tool)',
+        category: 'mtk',
+        categoryLabel: 'ميديا تيك',
+        version: 'v5.1952 Win & Linux',
+        fileSize: '54.5 MB',
+        releaseDate: '2026',
+        description: 'أداة تفليش ملفات Scatter للهواتف التي تعمل بمعالجات MediaTek لإصلاح البوت وحل Bootloop.',
+        directUrl: 'https://spflashtool.com/',
+        officialSource: 'SP Flash Official',
+        sha256: '88bc34512ae490199043cba214a6ee10',
+        iconType: 'archive',
+        popular: false,
+        downloadsCount: 890,
+      },
+      {
+        id: 'adb-fastboot-minimal',
+        name: 'Minimal ADB and Fastboot Tool v1.4.3',
+        category: 'drivers',
+        categoryLabel: 'أوامر النظام',
+        version: 'v1.4.3 Portable',
+        fileSize: '2.1 MB',
+        releaseDate: '2026',
+        description: 'حزمة أوامر ADB و Fastboot الخفيفة لتنفيذ أوامر sideload، قراءة معلومات البوتلودر، وتمرير ملفات ريكفري.',
+        directUrl: 'https://androidfilehost.com/?fid=745425885120698566',
+        officialSource: 'Android Open Source',
+        sha256: '33da4421bc09e84711fa241908bc44fa',
+        iconType: 'terminal',
+        popular: true,
+        downloadsCount: 2450,
+      },
+      {
+        id: 'taalimna-testpoints-guide',
+        name: 'دليل التيست بوينت الشامل (Test Points PDF 2026)',
+        category: 'guides',
+        categoryLabel: 'كتيبات ومخططات',
+        version: 'الإصدار المعتمد 2026',
+        fileSize: '48.0 MB',
+        releaseDate: '2026',
+        description: 'كتيب عالي الدقة يحتوي على نقاط التيست بوينت لأشهر أجهزة شاومي، هواوي، وسامسونج مع خطوات التوصيل الآمنة.',
+        directUrl: '#',
+        officialSource: 'أكاديمية تعليمنا - يزن السلاق',
+        sha256: '99aa887766554433221100ffeeddccbb',
+        iconType: 'archive',
+        popular: true,
+        downloadsCount: 1980,
+      },
+    ];
+  },
+
+  saveDownload(item: DownloadItem): void {
+    const list = this.getDownloads();
+    const idx = list.findIndex((x) => x.id === item.id);
+    if (idx >= 0) {
+      list[idx] = { ...item, updatedAt: new Date().toISOString() };
+    } else {
+      list.unshift({ ...item, updatedAt: new Date().toISOString() });
+    }
+    localStorage.setItem(STORAGE_KEYS.DOWNLOADS, JSON.stringify(list));
+    scheduleGlobalCloudSync();
+  },
+
+  deleteDownload(id: string): void {
+    const list = this.getDownloads().filter((x) => x.id !== id);
+    localStorage.setItem(STORAGE_KEYS.DOWNLOADS, JSON.stringify(list));
+    scheduleGlobalCloudSync();
+  },
+
+  incrementDownloadCount(id: string): void {
+    const list = this.getDownloads();
+    const item = list.find((x) => x.id === id);
+    if (item) {
+      item.downloadsCount = (item.downloadsCount || 0) + 1;
+      localStorage.setItem(STORAGE_KEYS.DOWNLOADS, JSON.stringify(list));
+    }
   },
 
   factoryResetAll(): void {

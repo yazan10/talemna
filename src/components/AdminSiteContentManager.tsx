@@ -18,9 +18,16 @@ import {
   ToggleRight,
   HelpCircle,
   ExternalLink,
+  Smartphone,
+  Monitor,
+  Percent,
+  Tag,
+  Clock,
 } from 'lucide-react';
-import { HeroVideoConfig, DynamicCustomLink, DynamicSiteFeature } from '../types';
+import { HeroVideoConfig, DynamicCustomLink, DynamicSiteFeature, MobileAppConfig } from '../types';
 import { localDb } from '../db/localDatabase';
+import { GooglePlayButton, MicrosoftStoreButton } from './AppStoreButtons';
+import { DiscountOfferButton } from './DiscountOfferButton';
 
 export const AdminSiteContentManager: React.FC = () => {
   const [sections, setSections] = useState<string[]>([]);
@@ -37,6 +44,9 @@ export const AdminSiteContentManager: React.FC = () => {
     posterImage: '',
     showInHero: true,
   });
+
+  // Apps & Offers Config State
+  const [appsConfig, setAppsConfig] = useState<MobileAppConfig>(() => localDb.getMobileAppsConfig());
 
   // Dynamic Links
   const [dynamicLinks, setDynamicLinks] = useState<DynamicCustomLink[]>([]);
@@ -56,13 +66,14 @@ export const AdminSiteContentManager: React.FC = () => {
   const [antiInspectEnabled, setAntiInspectEnabled] = useState(true);
   const [securityShieldEnabled, setSecurityShieldEnabled] = useState(true);
 
-  const [activeSubTab, setActiveSubTab] = useState<'video' | 'sections' | 'links' | 'features' | 'security'>('video');
+  const [activeSubTab, setActiveSubTab] = useState<'video' | 'apps' | 'sections' | 'links' | 'security'>('apps');
   const [saveMessage, setSaveMessage] = useState('');
 
   const loadData = () => {
     const settings = localDb.getSettings();
     setSections(localDb.getSections());
     setVideoConfig(localDb.getHeroVideo());
+    setAppsConfig(localDb.getMobileAppsConfig());
     setDynamicLinks(localDb.getDynamicLinks());
     setDynamicFeatures(localDb.getDynamicFeatures());
     setAntiInspectEnabled(settings.antiInspectEnabled ?? true);
@@ -99,6 +110,14 @@ export const AdminSiteContentManager: React.FC = () => {
       triggerSaveNotification('تم حذف الشعبة بنجاح.');
     }
   };
+
+  // Apps & Offers Save Handler
+  const handleSaveAppsConfig = (e: React.FormEvent) => {
+    e.preventDefault();
+    localDb.updateMobileAppsConfig(appsConfig);
+    triggerSaveNotification('تم حفظ وتحديث إعدادات تطبيقات المنصة وزر الخصم بنجاح.');
+  };
+
 
   // Video Handlers
   const handleVideoFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -212,6 +231,16 @@ export const AdminSiteContentManager: React.FC = () => {
         {/* Sub-tabs Navigation */}
         <div className="flex flex-wrap items-center gap-1.5 bg-[#0f1420] p-1.5 rounded-xl border border-white/5">
           <button
+            onClick={() => setActiveSubTab('apps')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+              activeSubTab === 'apps' ? 'bg-[#0066cc] text-white shadow' : 'text-gray-400 hover:text-white'
+            }`}
+          >
+            <Smartphone className="w-3.5 h-3.5" />
+            <span>تطبيقات المنصة وأزرار التحميل ({appsConfig.showPlayStore || appsConfig.showMicrosoftStore ? 'مفعل' : 'معطل'})</span>
+          </button>
+
+          <button
             onClick={() => setActiveSubTab('video')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
               activeSubTab === 'video' ? 'bg-[#0066cc] text-white shadow' : 'text-gray-400 hover:text-white'
@@ -258,6 +287,346 @@ export const AdminSiteContentManager: React.FC = () => {
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{saveMessage}</span>
         </div>
+      )}
+
+      {/* Tab: Apps & Store Buttons Manager */}
+      {activeSubTab === 'apps' && (
+        <form onSubmit={handleSaveAppsConfig} className="bg-[#111622] p-6 rounded-2xl border border-white/10 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/10 pb-4 gap-2">
+            <div>
+              <h3 className="text-base font-black text-white flex items-center gap-2">
+                <Smartphone className="w-5 h-5 text-[#0066cc]" />
+                <span>إدارة تطبيقات المنصة (Google Play & Microsoft Store) وعروض الخصم</span>
+              </h3>
+              <p className="text-xs text-gray-400 font-bold mt-1">
+                تحكم في ظهور أزرار تحميل تطبيق الأندرويد وبرنامج الويندوز مع إمكانية تبديل الحالة بنقرة واحدة بين (قيد العمل 🛠️) و (تم الإطلاق 🚀).
+              </p>
+            </div>
+            <button
+              type="submit"
+              className="px-5 py-2.5 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-[#0066cc]/20 transition-all self-start sm:self-auto"
+            >
+              <Save className="w-4 h-4" />
+              <span>حفظ جميع التغييرات</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* 1. Android Google Play Settings */}
+            <div className="p-5 rounded-2xl bg-[#161d2d] border border-white/10 space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#0066cc]/20 text-[#0066cc] flex items-center justify-center font-bold">
+                    <Smartphone className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-black text-white">زر تطبيق الأندرويد (Google Play)</h4>
+                    <span className="text-[10px] text-gray-400 font-bold">تصميم تفاعلي من Uiverse</span>
+                  </div>
+                </div>
+
+                {/* Show/Hide Toggle */}
+                <label className="flex items-center gap-2 cursor-pointer text-xs font-bold">
+                  <input
+                    type="checkbox"
+                    checked={appsConfig.showPlayStore}
+                    onChange={(e) => setAppsConfig({ ...appsConfig, showPlayStore: e.target.checked })}
+                    className="w-4 h-4 accent-[#0066cc] rounded"
+                  />
+                  <span className={appsConfig.showPlayStore ? 'text-emerald-400' : 'text-gray-400'}>
+                    {appsConfig.showPlayStore ? 'مُفعّل وظاهر' : 'مخفي'}
+                  </span>
+                </label>
+              </div>
+
+              {/* Status Switcher (In development vs Released) */}
+              <div className="p-3.5 rounded-xl bg-black/30 border border-white/5 space-y-2">
+                <label className="block text-xs font-bold text-gray-300">
+                  حالة الزر والتطبيق (انقر للتبديل الفوري):
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setAppsConfig({ ...appsConfig, playStoreStatus: 'in_development' })}
+                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                      appsConfig.playStoreStatus === 'in_development'
+                        ? 'bg-amber-500 text-black shadow-lg shadow-amber-500/20 ring-2 ring-amber-400'
+                        : 'bg-white/5 text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>قيد العمل 🛠️</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setAppsConfig({ ...appsConfig, playStoreStatus: 'released' })}
+                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                      appsConfig.playStoreStatus === 'released'
+                        ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 ring-2 ring-emerald-400'
+                        : 'bg-white/5 text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>تم الإطلاق 🚀</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* URL & Version */}
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-300 mb-1">
+                    رابط التطبيق على متجر Google Play أو رابط APK:
+                  </label>
+                  <input
+                    type="url"
+                    value={appsConfig.playStoreUrl}
+                    onChange={(e) => setAppsConfig({ ...appsConfig, playStoreUrl: e.target.value })}
+                    placeholder="https://play.google.com/store/apps/details?id=..."
+                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#0066cc]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-300 mb-1">
+                    رقم الإصدار (يظهر أسفل الزر):
+                  </label>
+                  <input
+                    type="text"
+                    value={appsConfig.playStoreVersion || ''}
+                    onChange={(e) => setAppsConfig({ ...appsConfig, playStoreVersion: e.target.value })}
+                    placeholder="v2.4.0 (2026)"
+                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-[#0066cc]"
+                  />
+                </div>
+              </div>
+
+              {/* Live Preview */}
+              <div className="pt-2 border-t border-white/10">
+                <span className="block text-[10px] text-gray-400 font-bold mb-2">معاينة الزر المباشرة:</span>
+                <div className="p-3 bg-black/50 rounded-xl flex items-center justify-center">
+                  <GooglePlayButton
+                    url={appsConfig.playStoreUrl}
+                    status={appsConfig.playStoreStatus}
+                    version={appsConfig.playStoreVersion}
+                    darkTheme={true}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 2. Windows Microsoft Store Settings */}
+            <div className="p-5 rounded-2xl bg-[#161d2d] border border-white/10 space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold">
+                    <Monitor className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-black text-white">زر برنامج الويندوز (Microsoft Store)</h4>
+                    <span className="text-[10px] text-gray-400 font-bold">تصميم Brutalist أزرار مايكروسوفت</span>
+                  </div>
+                </div>
+
+                {/* Show/Hide Toggle */}
+                <label className="flex items-center gap-2 cursor-pointer text-xs font-bold">
+                  <input
+                    type="checkbox"
+                    checked={appsConfig.showMicrosoftStore}
+                    onChange={(e) => setAppsConfig({ ...appsConfig, showMicrosoftStore: e.target.checked })}
+                    className="w-4 h-4 accent-cyan-500 rounded"
+                  />
+                  <span className={appsConfig.showMicrosoftStore ? 'text-cyan-400' : 'text-gray-400'}>
+                    {appsConfig.showMicrosoftStore ? 'مُفعّل وظاهر' : 'مخفي'}
+                  </span>
+                </label>
+              </div>
+
+              {/* Status Switcher (In development vs Released) */}
+              <div className="p-3.5 rounded-xl bg-black/30 border border-white/5 space-y-2">
+                <label className="block text-xs font-bold text-gray-300">
+                  حالة البرنامج وزر الويندوز (انقر للتبديل الفوري):
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setAppsConfig({ ...appsConfig, microsoftStoreStatus: 'in_development' })}
+                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                      appsConfig.microsoftStoreStatus === 'in_development'
+                        ? 'bg-cyan-500 text-black shadow-lg shadow-cyan-500/20 ring-2 ring-cyan-400'
+                        : 'bg-white/5 text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>قيد العمل 🛠️</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setAppsConfig({ ...appsConfig, microsoftStoreStatus: 'released' })}
+                    className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                      appsConfig.microsoftStoreStatus === 'released'
+                        ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 ring-2 ring-emerald-400'
+                        : 'bg-white/5 text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>تم الإطلاق 🚀</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* URL & Version */}
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-300 mb-1">
+                    رابط المتجر أو التحميل المباشر لنظام Windows:
+                  </label>
+                  <input
+                    type="url"
+                    value={appsConfig.microsoftStoreUrl}
+                    onChange={(e) => setAppsConfig({ ...appsConfig, microsoftStoreUrl: e.target.value })}
+                    placeholder="https://apps.microsoft.com/detail/..."
+                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-gray-300 mb-1">
+                    رقم الإصدار (يظهر أسفل الزر):
+                  </label>
+                  <input
+                    type="text"
+                    value={appsConfig.microsoftStoreVersion || ''}
+                    onChange={(e) => setAppsConfig({ ...appsConfig, microsoftStoreVersion: e.target.value })}
+                    placeholder="v1.8.2 Windows x64"
+                    className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500"
+                  />
+                </div>
+              </div>
+
+              {/* Live Preview */}
+              <div className="pt-2 border-t border-white/10">
+                <span className="block text-[10px] text-gray-400 font-bold mb-2">معاينة الزر المباشرة:</span>
+                <div className="p-3 bg-black/50 rounded-xl flex items-center justify-center">
+                  <MicrosoftStoreButton
+                    url={appsConfig.microsoftStoreUrl}
+                    status={appsConfig.microsoftStoreStatus}
+                    version={appsConfig.microsoftStoreVersion}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Discount Drawer Offer Settings */}
+          <div className="p-5 rounded-2xl bg-[#161d2d] border border-white/10 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-lime-500/20 text-lime-400 flex items-center justify-center font-bold">
+                  <Percent className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-black text-white">زر درج الخصم التفاعلي مع العداد التنازلي (Uiverse Drawer Button)</h4>
+                  <span className="text-[10px] text-gray-400 font-bold">زر جذاب يفتح درجين متحركين عند التمرير بالماوس</span>
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-bold">
+                <input
+                  type="checkbox"
+                  checked={appsConfig.offerDrawerEnabled}
+                  onChange={(e) => setAppsConfig({ ...appsConfig, offerDrawerEnabled: e.target.checked })}
+                  className="w-4 h-4 accent-lime-400 rounded"
+                />
+                <span className={appsConfig.offerDrawerEnabled ? 'text-lime-400' : 'text-gray-400'}>
+                  {appsConfig.offerDrawerEnabled ? 'مُفعّل' : 'معطل'}
+                </span>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label className="block text-[11px] font-bold text-gray-300 mb-1">
+                  نص الزر الرئيسي:
+                </label>
+                <input
+                  type="text"
+                  value={appsConfig.offerText}
+                  onChange={(e) => setAppsConfig({ ...appsConfig, offerText: e.target.value })}
+                  placeholder="احصل على خصم 25%"
+                  className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-lime-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-gray-300 mb-1">
+                  نص الدرج العلوي (Top Drawer):
+                </label>
+                <input
+                  type="text"
+                  value={appsConfig.offerTopDrawerText}
+                  onChange={(e) => setAppsConfig({ ...appsConfig, offerTopDrawerText: e.target.value })}
+                  placeholder="ينتهي العرض خلال..."
+                  className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-lime-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-gray-300 mb-1">
+                  نص الدرج السفلي (Bottom Drawer):
+                </label>
+                <input
+                  type="text"
+                  value={appsConfig.offerBottomDrawerText}
+                  onChange={(e) => setAppsConfig({ ...appsConfig, offerBottomDrawerText: e.target.value })}
+                  placeholder="...8 ساعات متبقية"
+                  className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-lime-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-gray-300 mb-1">
+                  كود الخصم (Coupon Code):
+                </label>
+                <input
+                  type="text"
+                  value={appsConfig.offerCouponCode}
+                  onChange={(e) => setAppsConfig({ ...appsConfig, offerCouponCode: e.target.value })}
+                  placeholder="YAZAN2026"
+                  className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white uppercase placeholder-gray-500 focus:outline-none focus:border-lime-400"
+                />
+              </div>
+            </div>
+
+            {/* Preview of Offer Button */}
+            <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <span className="block text-xs font-bold text-white">معاينة تأثير الزر عند تمرير الماوس فوقه (Hover):</span>
+                <span className="text-[11px] text-gray-400">مرر الفأرة فوق الزر لمشاهدة حركة الأدراج العلوية والسفلية.</span>
+              </div>
+              <div className="py-4 px-8 bg-black/50 rounded-xl flex items-center justify-center">
+                <DiscountOfferButton
+                  topText={appsConfig.offerTopDrawerText}
+                  bottomText={appsConfig.offerBottomDrawerText}
+                  buttonText={appsConfig.offerText}
+                  onClick={() => alert(`كوبون الخصم: ${appsConfig.offerCouponCode}`)}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end pt-2">
+            <button
+              type="submit"
+              className="px-6 py-2.5 bg-[#0066cc] hover:bg-[#0052a3] text-white text-xs font-bold rounded-xl shadow-lg shadow-[#0066cc]/20 flex items-center gap-2"
+            >
+              <Save className="w-4 h-4" />
+              <span>حفظ التعديلات</span>
+            </button>
+          </div>
+        </form>
       )}
 
       {/* Tab 1: Video Manager */}

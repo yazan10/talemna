@@ -356,6 +356,16 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
             </a>
 
             <a
+              href={CONTACT_INFO.telegramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full bg-[#2AABEE]/20 hover:bg-[#2AABEE]/30 border border-[#2AABEE]/40 text-[#2AABEE] p-2.5 rounded-xl flex items-center gap-2.5 font-bold text-[12.5px] transition-colors"
+            >
+              <Send className="w-4 h-4" />
+              <span>قناة وتواصل تيليجرام ({CONTACT_INFO.telegram})</span>
+            </a>
+
+            <a
               href={CONTACT_INFO.instagramUrl}
               target="_blank"
               rel="noreferrer"

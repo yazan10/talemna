@@ -1,5 +1,5 @@
 import React from 'react';
-import { Smartphone, Apple, MessageCircle, Instagram, Award, ShieldCheck, PhoneCall, GraduationCap, Flame, Download } from 'lucide-react';
+import { Smartphone, Apple, MessageCircle, Instagram, Award, ShieldCheck, PhoneCall, GraduationCap, Flame, Download, Send } from 'lucide-react';
 import { CourseTier, CurrencyCode, CONTACT_INFO } from '../types';
 import { CurrencyDropdown } from './CurrencyDropdown';
 import { formatPrice } from './CurrencyConverter';
@@ -152,6 +152,17 @@ export const Footer: React.FC<FooterProps> = ({
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
                   <span>واتساب: {CONTACT_INFO.whatsappDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT_INFO.telegramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#2AABEE] text-right flex items-center gap-1.5"
+                >
+                  <Send className="w-3.5 h-3.5 text-[#2AABEE]" />
+                  <span>تيليجرام: {CONTACT_INFO.telegram}</span>
                 </a>
               </li>
               <li>

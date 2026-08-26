@@ -300,6 +300,7 @@ export interface StudentProfile {
   completionDate?: string;
   status: StudentStatus;
   grade?: 'ممتاز مع مرتبة الشرف' | 'امتياز' | 'جيد جداً مرتفع';
+  percentageScore?: number;
   certificateCode?: string;
   certificateImageUrl?: string;
   graduationDate?: string;
@@ -588,6 +589,25 @@ export interface CustomCoursePackage {
   createdAt?: string;
 }
 
+export interface MobileAppConfig {
+  showPlayStore: boolean;
+  playStoreStatus: 'in_development' | 'released'; // قيد العمل والتطوير | تم الإطلاق
+  playStoreUrl: string;
+  playStoreVersion?: string;
+
+  showMicrosoftStore: boolean;
+  microsoftStoreStatus: 'in_development' | 'released'; // قيد العمل والتطوير | تم الإطلاق
+  microsoftStoreUrl: string;
+  microsoftStoreVersion?: string;
+
+  offerDrawerEnabled: boolean;
+  offerText: string;
+  offerTopDrawerText: string;
+  offerBottomDrawerText: string;
+  offerDiscountPercent: number;
+  offerCouponCode: string;
+}
+
 export interface SystemSettings {
   maintenanceMode: boolean;
   maintenanceTitle: string;
@@ -604,7 +624,11 @@ export interface SystemSettings {
   dynamicLinks: DynamicCustomLink[];
   dynamicFeatures: DynamicSiteFeature[];
   
+  // Mobile & Desktop Apps & Offers Config
+  mobileAppsConfig?: MobileAppConfig;
+
   // Security Shield
   securityShieldEnabled: boolean;
   antiInspectEnabled: boolean;
 }
+

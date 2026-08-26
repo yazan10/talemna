@@ -1842,3 +1842,549 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #7a7a7a;
 }
+
+/* ==========================================================================
+   GOOGLE PLAY STORE BUTTON (Uiverse.io by Yaya12085)
+   ========================================================================== */
+.playstore-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 1);
+  padding: 0.625rem 1.5rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 1);
+  outline: 0;
+  transition: all .2s ease;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.playstore-button:hover {
+  background-color: transparent;
+  color: rgba(0, 0, 0, 1);
+  border-color: #000;
+}
+
+.playstore-button-dark {
+  border-color: #ffffff;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.playstore-button-dark:hover {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.playstore-button .icon {
+  height: 1.5rem;
+  width: 1.5rem;
+  flex-shrink: 0;
+}
+
+.playstore-button .texts {
+  margin-left: 0.85rem;
+  margin-right: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  text-align: left;
+}
+
+.playstore-button .text-1 {
+  margin-bottom: 0.25rem;
+  font-size: 0.72rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.playstore-button .text-2 {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.2px;
+}
+
+/* ==========================================================================
+   MICROSOFT STORE BRUTALIST BUTTON (Uiverse.io by 0xnihilism)
+   ========================================================================== */
+.brutalist-button {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  width: 175px;
+  height: 60px;
+  background-color: #000;
+  color: #fff;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  border: 3px solid #fff;
+  outline: 3px solid #000;
+  box-shadow: 6px 6px 0 #00a4ef;
+  transition: all 0.15s ease-out;
+  padding: 0 15px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+
+.brutalist-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+  z-index: 1;
+  transition: none;
+  opacity: 0;
+}
+
+.brutalist-button:hover::before {
+  opacity: 1;
+  animation: slideMs 2s infinite;
+}
+
+.brutalist-button:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 10px 10px 0 #000;
+  background-color: #000;
+  color: #fff;
+}
+
+@keyframes slideMs {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.brutalist-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0 #00a4ef;
+  background-color: #fff;
+  color: #000;
+  border-color: #000;
+}
+
+.ms-logo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.brutalist-button:hover .ms-logo {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.brutalist-button:active .ms-logo {
+  transform: rotate(10deg) scale(0.9);
+}
+
+.ms-logo-square {
+  width: 100%;
+  height: 100%;
+}
+
+.ms-logo-square:nth-child(1) {
+  background-color: #f25022;
+}
+.ms-logo-square:nth-child(2) {
+  background-color: #7fba00;
+}
+.ms-logo-square:nth-child(3) {
+  background-color: #00a4ef;
+}
+.ms-logo-square:nth-child(4) {
+  background-color: #ffb900;
+}
+
+.button-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  transition: transform 0.2s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.brutalist-button:hover .button-text {
+  transform: skew(-5deg);
+}
+
+.brutalist-button:active .button-text {
+  transform: skew(5deg);
+}
+
+.button-text span:first-child {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #cccccc;
+}
+
+.button-text span:last-child {
+  font-size: 16px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   DISCOUNT OFFER DRAWER BUTTON (Uiverse.io by dexter-st)
+   ========================================================================== */
+.btn-container {
+  --btn-color: #d8ff7c;
+  --corner-color: #0002;
+  --corner-dist: 24px;
+  --corner-multiplier: 1.5;
+  --timing-function: cubic-bezier(0, 0, 0, 2.5);
+  --duration: 250ms;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-container .btn {
+  position: relative;
+  min-width: 160px;
+  min-height: calc(var(--corner-dist) * 2);
+  border-radius: 16px;
+  border: none;
+  padding: 0.4em 1.25em;
+
+  background: linear-gradient(#fff2, #0001), var(--btn-color);
+  box-shadow:
+    1px 1px 2px -1px #fff inset,
+    0 2px 1px #00000010,
+    0 4px 2px #00000010,
+    0 8px 4px #00000010,
+    0 16px 8px #00000010,
+    0 32px 16px #00000010;
+
+  transition:
+    transform var(--duration) var(--timing-function),
+    filter var(--duration) var(--timing-function);
+  -webkit-transition:
+    transform var(--duration) var(--timing-function),
+    -webkit-filter var(--duration) var(--timing-function);
+
+  cursor: pointer;
+}
+
+.btn-container .btn-drawer {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+
+  min-height: 32px;
+  border-radius: 16px;
+  border: none;
+  padding: 0.25em 1em;
+  font-size: 0.8em;
+  font-weight: 700;
+  font-family: "IBM Plex Sans Arabic", "Poppins", monospace;
+  color: #0009;
+
+  background: linear-gradient(#fff2, #0001), var(--btn-color);
+  background-color: #fbff13;
+  opacity: 0;
+
+  transition:
+    transform calc(0.5 * var(--duration)) ease,
+    filter var(--duration) var(--timing-function),
+    opacity calc(0.5 * var(--duration)) ease;
+  -webkit-transition:
+    transform calc(0.5 * var(--duration)) ease,
+    -webkit-filter var(--duration) var(--timing-function),
+    opacity calc(0.5 * var(--duration)) ease;
+  filter: blur(2px);
+  -webkit-filter: blur(2px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.btn-container .transition-top {
+  top: 0;
+  left: 0;
+  border-radius: 12px 12px 0 0;
+  align-items: start;
+}
+.btn-container .transition-bottom {
+  bottom: 0;
+  right: 0;
+  border-radius: 0 0 12px 12px;
+  align-items: end;
+}
+
+.btn-container .btn-text {
+  display: inline-block;
+
+  font-size: 1.15em;
+  font-family: "IBM Plex Sans Arabic", "Syne", "Poppins", sans-serif;
+  font-weight: 700;
+  color: #5550;
+
+  background-image: linear-gradient(#444, #000a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 #fff6) drop-shadow(0 -1px 0 #0006);
+  -webkit-filter: drop-shadow(0 1px 0 #fff6) drop-shadow(0 -1px 0 #0006);
+
+  transition:
+    transform var(--duration) var(--timing-function),
+    filter var(--duration) var(--timing-function),
+    color var(--duration) var(--timing-function);
+  -webkit-transition:
+    transform var(--duration) var(--timing-function),
+    -webkit-filter var(--duration) var(--timing-function),
+    color var(--duration) var(--timing-function);
+}
+
+.btn-container .btn-corner {
+  position: absolute;
+  width: 32px;
+
+  fill: none;
+  stroke: var(--corner-color);
+
+  transition:
+    transform var(--duration) var(--timing-function),
+    filter var(--duration) var(--timing-function);
+  -webkit-transition:
+    transform var(--duration) var(--timing-function),
+    -webkit-filter var(--duration) var(--timing-function);
+  pointer-events: none;
+}
+
+.btn-container .btn-corner:nth-of-type(1) {
+  top: 0;
+  left: 0;
+  transform: translate(
+      calc(-1 * var(--corner-dist)),
+      calc(-1 * var(--corner-dist))
+    )
+    rotate(90deg);
+}
+.btn-container .btn-corner:nth-of-type(2) {
+  top: 0;
+  right: 0;
+  transform: translate(var(--corner-dist), calc(-1 * var(--corner-dist)))
+    rotate(180deg);
+}
+.btn-container .btn-corner:nth-of-type(3) {
+  bottom: 0;
+  right: 0;
+  transform: translate(var(--corner-dist), var(--corner-dist)) rotate(-90deg);
+}
+.btn-container .btn-corner:nth-of-type(4) {
+  bottom: 0;
+  left: 0;
+  transform: translate(calc(-1 * var(--corner-dist)), var(--corner-dist))
+    rotate(0deg);
+}
+
+.btn-container:hover .btn,
+.btn-container:focus-within .btn {
+  transform: scale(1.05);
+  filter: drop-shadow(0 16px 16px #0002);
+  -webkit-filter: drop-shadow(0 16px 16px #0002);
+}
+.btn-container:hover .transition-top,
+.btn-container:focus-within .transition-top {
+  transform: translateY(-24px) rotateZ(4deg);
+  filter: blur(0px);
+  -webkit-filter: blur(0px);
+  animation: offerHueAnim 3s infinite linear;
+  -webkit-animation: offerHueAnim 3s infinite linear;
+  opacity: 1;
+}
+.btn-container:hover .transition-bottom,
+.btn-container:focus-within .transition-bottom {
+  transform: translateY(24px) rotateZ(4deg);
+  filter: blur(0px);
+  -webkit-filter: blur(0px);
+  animation: offerHueAnim 3s infinite linear;
+  -webkit-animation: offerHueAnim 3s infinite linear;
+  opacity: 1;
+}
+.btn-container:hover .btn-text,
+.btn-container:focus-within .btn-text {
+  filter: drop-shadow(0 1px 0 #fff6) drop-shadow(0 -1px 0 #0006)
+    drop-shadow(0px 6px 2px #0003);
+  -webkit-filter: drop-shadow(0 1px 0 #fff6) drop-shadow(0 -1px 0 #0006)
+    drop-shadow(0px 6px 2px #0003);
+  transform: scale(1.05);
+  color: #0008;
+}
+
+.btn-container:hover,
+.btn-container:focus-within {
+  --corner-color: #0004;
+}
+
+.btn-container:hover .btn-corner:first-of-type,
+.btn-container:focus-within .btn-corner:first-of-type {
+  transform: translate(
+      calc(-1 * var(--corner-multiplier) * var(--corner-dist)),
+      calc(-1 * var(--corner-multiplier) * var(--corner-dist))
+    )
+    rotate(90deg);
+  filter: drop-shadow(-10px 10px 1px var(--corner-color))
+    drop-shadow(-20px 20px 2px var(--corner-color));
+  -webkit-filter: drop-shadow(-10px 10px 1px var(--corner-color))
+    drop-shadow(-20px 20px 2px var(--corner-color));
+}
+.btn-container:hover .btn-corner:nth-of-type(2),
+.btn-container:focus-within .btn-corner:nth-of-type(2) {
+  transform: translate(
+      calc(var(--corner-multiplier) * var(--corner-dist)),
+      calc(-1 * var(--corner-multiplier) * var(--corner-dist))
+    )
+    rotate(180deg);
+  filter: drop-shadow(-10px 10px 1px var(--corner-color))
+    drop-shadow(-20px 20px 2px var(--corner-color));
+  -webkit-filter: drop-shadow(-10px 10px 1px var(--corner-color))
+    drop-shadow(-20px 20px 2px var(--corner-color));
+}
+.btn-container:hover .btn-corner:nth-of-type(3),
+.btn-container:focus-within .btn-corner:nth-of-type(3) {
+  transform: translate(
+      calc(var(--corner-multiplier) * var(--corner-dist)),
+      calc(var(--corner-multiplier) * var(--corner-dist))
+    )
+    rotate(-90deg);
+  filter: drop-shadow(-10px 10px 1px var(--corner-color))
+    drop-shadow(-20px 20px 2px var(--corner-color));
+  -webkit-filter: drop-shadow(-10px 10px 1px var(--corner-color))
+    drop-shadow(-20px 20px 2px var(--corner-color));
+}
+.btn-container:hover .btn-corner:nth-of-type(4),
+.btn-container:focus-within .btn-corner:nth-of-type(4) {
+  transform: translate(
+      calc(-1 * var(--corner-multiplier) * var(--corner-dist)),
+      calc(var(--corner-multiplier) * var(--corner-dist))
+    )
+    rotate(0deg);
+  filter: drop-shadow(-10px 10px 1px var(--corner-color))
+    drop-shadow(-20px 20px 2px var(--corner-color));
+  -webkit-filter: drop-shadow(-10px 10px 1px var(--corner-color))
+    drop-shadow(-20px 20px 2px var(--corner-color));
+}
+
+.btn-container:active .btn {
+  transform: scale(0.95);
+  filter: drop-shadow(0 10px 4px #0002);
+  -webkit-filter: drop-shadow(0 10px 4px #0002);
+}
+.btn-container:active .transition-top,
+.btn-container:active .transition-bottom {
+  transform: translateY(0px) scale(0.5);
+}
+
+@keyframes offerHueAnim {
+  0%, 100% {
+    filter: hue-rotate(0deg);
+    -webkit-filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(-70deg);
+    -webkit-filter: hue-rotate(-70deg);
+  }
+}
+
+/* ==========================================================================
+   VIDEO PLAY / PAUSE SWITCH (Uiverse.io by catraco)
+   ========================================================================== */
+.video-play-toggle-container {
+  --color: #ffffff;
+  --size: 28px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  font-size: var(--size);
+  user-select: none;
+  fill: var(--color);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 102, 204, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 102, 204, 0.4);
+  transition: all 0.2s ease;
+}
+
+.video-play-toggle-container:hover {
+  transform: scale(1.1);
+  background: rgba(0, 113, 227, 1);
+  box-shadow: 0 6px 20px rgba(0, 102, 204, 0.6);
+}
+
+.video-play-toggle-container .play {
+  position: absolute;
+  animation: keyframesFill .5s;
+  width: 1em;
+  height: 1em;
+}
+
+.video-play-toggle-container .pause {
+  position: absolute;
+  display: none;
+  animation: keyframesFill .5s;
+  width: 1em;
+  height: 1em;
+}
+
+.video-play-toggle-container input:checked ~ .play {
+  display: none;
+}
+
+.video-play-toggle-container input:checked ~ .pause {
+  display: block;
+}
+
+.video-play-toggle-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+@keyframes keyframesFill {
+  0% {
+    transform: rotate(-180deg) scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: rotate(-10deg) scale(1.2);
+  }
+}

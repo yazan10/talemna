@@ -40,6 +40,7 @@ import { AdminAuthModal } from './components/AdminAuthModal';
 import { AdminDashboardModal } from './components/AdminDashboardModal';
 import { StudentPortalModal } from './components/StudentPortalModal';
 import { MobileAppBottomBar } from './components/MobileAppBottomBar';
+import { AppDownloadShowcase } from './components/AppStoreButtons';
 import { MaintenanceScreen } from './components/MaintenanceScreen';
 import { CyberLockdownScreen } from './components/CyberLockdownScreen';
 import { NotFoundScreen } from './components/NotFoundScreen';
@@ -457,6 +458,9 @@ export default function App() {
 
       {/* 4.1. Homepage Hero Video Section (Configurable from Admin) */}
       <HeroVideoSection onOpenEnroll={() => handleOpenCheckout(activeTrack)} />
+
+      {/* 4.2. Mobile & Desktop App Download Buttons (Google Play & Microsoft Store) */}
+      <AppDownloadShowcase />
 
       {/* 5. Metrics & Indicators Banner */}
       <StatsCounterSection />
