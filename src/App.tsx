@@ -41,6 +41,7 @@ import { AdminDashboardModal } from './components/AdminDashboardModal';
 import { StudentPortalModal } from './components/StudentPortalModal';
 import { MobileAppBottomBar } from './components/MobileAppBottomBar';
 import { AppDownloadShowcase } from './components/AppStoreButtons';
+import { MyAppsSection } from './components/MyAppsSection';
 import { MaintenanceScreen } from './components/MaintenanceScreen';
 import { CyberLockdownScreen } from './components/CyberLockdownScreen';
 import { NotFoundScreen } from './components/NotFoundScreen';
@@ -494,6 +495,9 @@ export default function App() {
         onOpenDownloads={() => setDownloadsModalOpen(true)}
         currentCurrency={currentCurrency}
       />
+
+      {/* 9.1. Custom Apps & Android Diagnostic Tools (yaz info system AN) */}
+      <MyAppsSection onDataChanged={handleDataChanged} />
 
       {/* 10. Certificates Hub & Verification System */}
       <CertificatesManagerSection

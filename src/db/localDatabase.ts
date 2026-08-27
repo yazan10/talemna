@@ -28,6 +28,7 @@ import {
   CustomCoursePackage,
   DownloadItem,
   MobileAppConfig,
+  CustomAppItem,
 } from '../types';
 import { safeJsonParse, sanitizePlainString, securityRateLimiter } from '../utils/security';
 
@@ -319,7 +320,44 @@ const STORAGE_KEYS = {
   CUSTOM_PACKAGES: 'yazan_academy_v4_custom_packages',
   ANALYTICS_EVENTS: 'yazan_academy_v4_analytics_events',
   DOWNLOADS: 'yazan_academy_v4_downloads',
+  CUSTOM_APPS: 'yazan_academy_v4_custom_apps',
 };
+
+export const INITIAL_CUSTOM_APPS: CustomAppItem[] = [
+  {
+    id: 'app-yaz-info-system-an',
+    name: 'yaz info system AN',
+    arabicTitle: 'أداة فحص وتفصيل أجهزة الأندرويد الاحترافية',
+    tagline: 'تطبيق فحص وتفصيل كل جزء في اجهزة الاندرويد',
+    description: 'الأداة الميدانية الشاملة لفحص كافة مكونات وأجزاء أجهزة الأندرويد بدقة، وقراءة بيانات المعالج (CPU)، معالج الرسوميات (GPU)، حالة الروت، قفل البوتلودر، حساسية المستشعرات، وصحة البطارية ومواصفات النظام بدقة واحترافية عالية.',
+    downloadUrl: 'https://www.mediafire.com/file/rbudlt4n916eyhs/yaz_info_system_AN_1.0.apk/file',
+    version: '1.0 APK',
+    fileSize: '8.5 MB',
+    platform: 'android',
+    packageName: 'com.yaz.infosystem.an',
+    targetAndroidVersion: 'Android 5.0 - Android 15 (API 21 - 35)',
+    developer: 'المحاضر يزن السلاق (Yazan Sallaq)',
+    releaseDate: '2026',
+    features: [
+      'فحص مواصفات المعالج (CPU & SoC) والأنوية وترددات التشغيل الحية',
+      'تفصيل معالج الرسوميات (GPU Renderer) وإصدار OpenGL و Vulkan',
+      'فحص صحة البطارية (Health) وفولت الشحن ودرجة الحرارة وسرعة التيار',
+      'قراءة أقسام النظام (System Partitions) ونواة اللينكس (Kernel)',
+      'التحقق من حالة الروت (Root Status) وقفل البوتلودر وحماية SELinux',
+      'فحص الشاشة ومعدل التحديث (Refresh Rate Hz) ودقة الـ DPI وتعدد اللمس',
+      'اختبار الحساسات الحية: الجيروسكوب، التسارع، التقارب، ومستشعر الإضاءة',
+      'معلومات شبكات الاتصال والـ Wi-Fi ومعرفات النطاق الأساسي (Baseband)',
+      'واجهة عصرية خفيفة وسريعة خالية من الإعلانات المزعجة'
+    ],
+    downloadsCount: 1680,
+    rating: 5.0,
+    iconType: 'cpu',
+    badge: 'تطبيق رسمي معتمد ⚡',
+    isFeatured: true,
+    isActive: true,
+    createdAt: '2026-08-01',
+  },
+];
 
 let cloudSyncTimer: any = null;
 export function scheduleGlobalCloudSync(): void {
@@ -2691,6 +2729,106 @@ ${portalUrl}
       item.downloadsCount = (item.downloadsCount || 0) + 1;
       localStorage.setItem(STORAGE_KEYS.DOWNLOADS, JSON.stringify(list));
     }
+  },
+
+  // ==========================================
+  // CUSTOM APPS / MY APPS (قسم تطبيقاتي)
+  // ==========================================
+  getCustomApps(): CustomAppItem[] {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEYS.CUSTOM_APPS);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // fallback
+    }
+    return INITIAL_CUSTOM_APPS;
+  },
+
+  getCustomAppById(id: string): CustomAppItem | undefined {
+    const list = this.getCustomApps();
+    return list.find((a) => a.id === id);
+  },
+
+  saveCustomApp(app: CustomAppItem): void {
+    const list = this.getCustomApps();
+    const idx = list.findIndex((a) => a.id === app.id);
+    if (idx >= 0) {
+      list[idx] = { ...app };
+    } else {
+      list.unshift({ ...app });
+    }
+    try {
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_APPS, JSON.stringify(list));
+      scheduleGlobalCloudSync();
+    } catch {}
+  },
+
+  addCustomApp(data: Omit<CustomAppItem, 'id' | 'createdAt'>): CustomAppItem {
+    const list = this.getCustomApps();
+    const newApp: CustomAppItem = {
+      ...data,
+      id: `app-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      downloadsCount: data.downloadsCount || 0,
+      rating: data.rating || 5.0,
+      isActive: data.isActive !== undefined ? data.isActive : true,
+      isFeatured: data.isFeatured !== undefined ? data.isFeatured : true,
+    };
+    list.unshift(newApp);
+    try {
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_APPS, JSON.stringify(list));
+      scheduleGlobalCloudSync();
+    } catch {}
+    return newApp;
+  },
+
+  updateCustomApp(id: string, updates: Partial<CustomAppItem>): boolean {
+    const list = this.getCustomApps();
+    const idx = list.findIndex((a) => a.id === id);
+    if (idx >= 0) {
+      list[idx] = { ...list[idx], ...updates };
+      try {
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_APPS, JSON.stringify(list));
+        scheduleGlobalCloudSync();
+        return true;
+      } catch {}
+    }
+    return false;
+  },
+
+  deleteCustomApp(id: string): boolean {
+    const list = this.getCustomApps().filter((a) => a.id !== id);
+    try {
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_APPS, JSON.stringify(list));
+      scheduleGlobalCloudSync();
+      return true;
+    } catch {
+      return false;
+    }
+  },
+
+  incrementCustomAppDownloads(id: string): void {
+    const list = this.getCustomApps();
+    const item = list.find((a) => a.id === id);
+    if (item) {
+      item.downloadsCount = (item.downloadsCount || 0) + 1;
+      try {
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_APPS, JSON.stringify(list));
+      } catch {}
+    }
+  },
+
+  resetCustomAppsToDefaults(): CustomAppItem[] {
+    try {
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_APPS, JSON.stringify(INITIAL_CUSTOM_APPS));
+      scheduleGlobalCloudSync();
+    } catch {}
+    return INITIAL_CUSTOM_APPS;
   },
 
   factoryResetAll(): void {

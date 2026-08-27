@@ -74,9 +74,15 @@ export const Footer: React.FC<FooterProps> = ({
                   <span>مختبر الأعطال العملية</span>
                 </button>
               </li>
+              <li>
+                <button onClick={() => scrollTo('my-apps-section')} className="hover:text-[#0066cc] text-right flex items-center gap-1.5 text-[#0066cc] font-bold">
+                  <Smartphone className="w-3.5 h-3.5 text-[#0066cc]" />
+                  <span>قسم تطبيقاتي (yaz info system AN)</span>
+                </button>
+              </li>
               {onOpenDownloads && (
                 <li>
-                  <button onClick={onOpenDownloads} className="hover:text-[#0066cc] text-right flex items-center gap-1.5 text-[#0066cc]">
+                  <button onClick={onOpenDownloads} className="hover:text-[#0066cc] text-right flex items-center gap-1.5 text-[#555555]">
                     <Download className="w-3.5 h-3.5" />
                     <span>مركز التحميلات والتعريفات</span>
                   </button>

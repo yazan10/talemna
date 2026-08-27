@@ -88,6 +88,7 @@ import { AdminSiteContentManager } from './AdminSiteContentManager';
 import { AdminAnalyticsManager } from './AdminAnalyticsManager';
 import { AdminCustomCoursesManager } from './AdminCustomCoursesManager';
 import { AdminDownloadsManager } from './AdminDownloadsManager';
+import { AdminMyAppsManager } from './AdminMyAppsManager';
 import { StudentInvoiceModal } from './StudentInvoiceModal';
 import { AdminCertificateStudio } from './AdminCertificateStudio';
 
@@ -103,6 +104,7 @@ type AdminTab =
   | 'analytics'
   | 'custom_courses'
   | 'downloads_manager'
+  | 'my_apps'
   | 'attendance_sessions'
   | 'quizzes'
   | 'site_content'
@@ -605,6 +607,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardProps> = ({
     { id: 'analytics', label: 'تتبع السلوكيات والتحليلات', icon: BarChart2 },
     { id: 'custom_courses', label: 'إدارة الدورات المخصصة', icon: Layers3 },
     { id: 'downloads_manager', label: 'مركز تحميل الأدوات والتعريفات', icon: Download },
+    { id: 'my_apps', label: 'قسم تطبيقاتي (AN)', icon: Smartphone },
     { id: 'attendance_sessions', label: 'حضور المحاضرات المباشرة', icon: Clock, count: attendanceSessions.length },
     { id: 'quizzes', label: 'الاختبارات وبنك الأسئلة', icon: FileSpreadsheet },
     { id: 'site_content', label: 'إدارة الموقع والمحتوى', icon: Sliders },
@@ -987,6 +990,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardProps> = ({
           {/* TAB: DOWNLOADS & TOOLS CENTER MANAGER */}
           {activeTab === 'downloads_manager' && (
             <AdminDownloadsManager onDataChanged={refreshAllData} />
+          )}
+
+          {/* TAB: MY APPS (قسم تطبيقاتي) */}
+          {activeTab === 'my_apps' && (
+            <AdminMyAppsManager onDataChanged={refreshAllData} />
           )}
 
           {/* TAB 2: ATTENDANCE SESSIONS */}

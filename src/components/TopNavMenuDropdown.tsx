@@ -92,6 +92,15 @@ export const TopNavMenuDropdown: React.FC<TopNavMenuDropdownProps> = ({
       action: () => onNavigate('diagnostic-lab'),
     },
     {
+      id: 'my-apps-section',
+      title: 'قسم تطبيقاتي البرمجية (yaz info system AN)',
+      desc: 'تطبيق فحص وتفصيل أجهزة الأندرويد واكتشاف العتاد والنظام',
+      icon: Smartphone,
+      color: 'from-cyan-500 to-blue-600',
+      badge: 'تطبيق رسمي ⚡',
+      action: () => onNavigate('my-apps-section'),
+    },
+    {
       id: 'downloads-center',
       title: 'مركز التحميلات والتعريفات الرسمية',
       desc: 'تحميل Odin, Mi Flash, 3uTools, SP Flash, وتعريفات 9008 و MTK',

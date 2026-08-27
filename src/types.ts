@@ -632,3 +632,27 @@ export interface SystemSettings {
   antiInspectEnabled: boolean;
 }
 
+export interface CustomAppItem {
+  id: string;
+  name: string; // e.g. "yaz info system AN"
+  arabicTitle?: string; // e.g. "أداة فحص وتشخيص أجهزة الأندرويد"
+  tagline: string; // "تطبيق فحص وتفصيل كل جزء في اجهزة الاندرويد"
+  description: string;
+  downloadUrl: string; // MediaFire / direct APK link
+  version: string; // e.g. "1.0"
+  fileSize?: string; // e.g. "8.5 MB"
+  platform: 'android' | 'windows' | 'all' | 'ios';
+  packageName?: string; // e.g. "com.yaz.infosystem.an"
+  targetAndroidVersion?: string; // e.g. "Android 5.0 - Android 15"
+  developer?: string;
+  releaseDate?: string;
+  features: string[];
+  downloadsCount?: number;
+  rating?: number;
+  iconType?: 'smartphone' | 'cpu' | 'wrench' | 'shield' | 'activity';
+  badge?: string;
+  isFeatured?: boolean;
+  isActive?: boolean;
+  createdAt?: string;
+}
+

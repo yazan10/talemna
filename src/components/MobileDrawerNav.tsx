@@ -278,6 +278,20 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
               </button>
             )}
 
+            {/* My Apps Section Button */}
+            <button
+              onClick={() => scrollTo('my-apps-section')}
+              className="w-full text-right p-2.5 rounded-xl hover:bg-[#242426] text-[#38bdf8] bg-[#0284c7]/10 font-bold text-[12.5px] flex items-center justify-between transition-colors border border-[#0284c7]/30"
+            >
+              <div className="flex items-center gap-2.5">
+                <Smartphone className="w-4 h-4 text-[#38bdf8]" />
+                <span>قسم تطبيقاتي (yaz info system AN)</span>
+              </div>
+              <span className="text-[9.5px] bg-[#38bdf8]/20 text-[#38bdf8] px-1.5 py-0.2 rounded font-black">
+                APK ⚡
+              </span>
+            </button>
+
             <button
               onClick={() => scrollTo('what-you-learn')}
               className="w-full text-right p-2.5 rounded-xl hover:bg-[#242426] text-[#e0e0e0] font-bold text-[12.5px] flex items-center gap-2.5 transition-colors"
