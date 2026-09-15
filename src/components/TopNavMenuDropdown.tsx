@@ -55,11 +55,23 @@ export const TopNavMenuDropdown: React.FC<TopNavMenuDropdownProps> = ({
     {
       id: 'course-details',
       title: 'تفاصيل ورسوم الدورات',
-      desc: 'الدورة التأسيسية، الشاملة، فك الشبكات، وحذف قفل MDM',
+      desc: 'الدورة التأسيسية، الشاملة، فك الشبكات، قفل MDM، سيرفرات الفك، والآيكلاود',
       icon: Sparkles,
       color: 'from-blue-600 to-indigo-600',
-      badge: '4 دورات تخصصية',
+      badge: '6 مسارات تخصصية',
       action: () => onNavigate('course-details'),
+    },
+    {
+      id: 'icloud-unlock-course',
+      title: 'دورة الآيكلاود وقفل الشاشة (Apple iOS & iPadOS)',
+      desc: 'فك وباسكود الشاشة، أخطاء ريستور الآيتونز (110, 1..)، وفحص المالك الشرعي وحماية الفني',
+      icon: Apple,
+      color: 'from-zinc-900 to-[#ff375f]',
+      badge: 'دورة معتمدة 🍏',
+      action: () => {
+        if (onSelectTrack) onSelectTrack('icloud-unlock');
+        onNavigate('course-details');
+      },
     },
     {
       id: 'mdm-unlock-course',

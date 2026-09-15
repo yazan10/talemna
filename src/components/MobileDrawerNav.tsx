@@ -74,8 +74,12 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
 
   const fundPrice = formatPrice(600, currentCurrency);
   const compPrice = formatPrice(3000, currentCurrency);
+  const icloudPrice = formatPrice(750, currentCurrency);
+  const mdmPrice = formatPrice(1300, currentCurrency);
+  const serverPrice = formatPrice(280, currentCurrency);
   const fundSavings = formatSavings(850, 600, currentCurrency);
   const compSavings = formatSavings(5300, 3000, currentCurrency);
+  const icloudSavings = formatSavings(3000, 750, currentCurrency);
 
   const handleLogoClick = () => {
     const now = Date.now();
@@ -222,6 +226,87 @@ export const MobileDrawerNav: React.FC<MobileDrawerNavProps> = ({
                 </span>
                 <span className="text-[9.5px] text-[#ff9f0a] font-bold block">
                   {compSavings}
+                </span>
+              </div>
+            </div>
+
+            {/* Course 3: iCloud & Passcode Unlock */}
+            <div
+              onClick={() => {
+                onSelectTrack('icloud-unlock');
+                scrollTo('course-details');
+              }}
+              className="p-3 rounded-2xl bg-[#1e1e22] hover:bg-[#25252a] border border-[#2c2c2e] hover:border-[#ff375f]/50 cursor-pointer transition-all flex items-center justify-between"
+            >
+              <div className="space-y-0.5">
+                <div className="text-[12.5px] font-bold text-white flex items-center gap-1.5">
+                  <span>3. الآيكلاود وقفل الشاشة</span>
+                  <span className="text-[10px] text-[#ff375f] font-black bg-[#ff375f]/15 px-1.5 py-0.2 rounded flex items-center gap-0.5">
+                    Apple 🍏
+                  </span>
+                </div>
+                <div className="text-[10.5px] text-[#86868b] font-bold">
+                  18 ساعة • 6 أيام (3س/يوم) • iPhone & iPad
+                </div>
+              </div>
+              <div className="text-left shrink-0">
+                <span className="text-[13px] font-extrabold text-[#ff375f] block">
+                  {icloudPrice.formatted}
+                </span>
+                <span className="text-[9.5px] text-[#fda4af] font-bold block">
+                  {icloudSavings}
+                </span>
+              </div>
+            </div>
+
+            {/* Course 4: MDM Unlock */}
+            <div
+              onClick={() => {
+                onSelectTrack('mdm-unlock');
+                scrollTo('course-details');
+              }}
+              className="p-3 rounded-2xl bg-[#1e1e22] hover:bg-[#25252a] border border-[#2c2c2e] hover:border-[#a855f7]/50 cursor-pointer transition-all flex items-center justify-between"
+            >
+              <div className="space-y-0.5">
+                <div className="text-[12.5px] font-bold text-white flex items-center gap-1.5">
+                  <span>4. حذف قفل MDM</span>
+                  <span className="text-[10px] text-[#c084fc] font-black bg-[#a855f7]/15 px-1.5 py-0.2 rounded">
+                    3 مسارات 🛡️
+                  </span>
+                </div>
+                <div className="text-[10.5px] text-[#86868b] font-bold">
+                  15 ساعة • 5 أيام • Apple & Android
+                </div>
+              </div>
+              <div className="text-left shrink-0">
+                <span className="text-[13px] font-extrabold text-[#c084fc] block">
+                  {mdmPrice.formatted}
+                </span>
+              </div>
+            </div>
+
+            {/* Course 5: Server Unlock */}
+            <div
+              onClick={() => {
+                onSelectTrack('server-unlock');
+                scrollTo('course-details');
+              }}
+              className="p-3 rounded-2xl bg-[#1e1e22] hover:bg-[#25252a] border border-[#2c2c2e] hover:border-[#38bdf8]/50 cursor-pointer transition-all flex items-center justify-between"
+            >
+              <div className="space-y-0.5">
+                <div className="text-[12.5px] font-bold text-white flex items-center gap-1.5">
+                  <span>5. سيرفرات فك الأقفال</span>
+                  <span className="text-[10px] text-[#38bdf8] font-black bg-[#0284c7]/15 px-1.5 py-0.2 rounded">
+                    عملي ⚡
+                  </span>
+                </div>
+                <div className="text-[10.5px] text-[#86868b] font-bold">
+                  3 ساعات • يومان (90د) • أسعار الجملة
+                </div>
+              </div>
+              <div className="text-left shrink-0">
+                <span className="text-[13px] font-extrabold text-[#38bdf8] block">
+                  {serverPrice.formatted}
                 </span>
               </div>
             </div>

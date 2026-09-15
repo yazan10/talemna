@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+bun.lock
+.shared_platform_db.json

@@ -1,4 +1,4 @@
-export type CourseTier = 'fundamentals' | 'beginner' | 'advanced' | 'comprehensive' | 'network-unlock' | 'mdm-unlock' | 'server-unlock';
+export type CourseTier = 'fundamentals' | 'beginner' | 'advanced' | 'comprehensive' | 'network-unlock' | 'mdm-unlock' | 'server-unlock' | 'icloud-unlock';
 export type PlatformCategory = 'all' | 'android' | 'hyperos' | 'ios';
 export type CurrencyCode = 'ILS' | 'USD' | 'JOD';
 
@@ -120,6 +120,7 @@ export interface CourseData {
   targetAudience: string;
   prerequisites: string;
   trainingMethod: string;
+  detailedDescription?: string;
   modules: CourseModule[];
   outcomes: string[];
   certificateDetails: {
@@ -129,6 +130,19 @@ export interface CourseData {
   badgeColor?: string;
   popular?: boolean;
   savingsLabel?: string;
+  tracks?: CourseSubTrack[];
+  supportedDevicesList?: { category: string; models: string[] }[];
+}
+
+export interface CourseSubTrack {
+  id: string;
+  name: string;
+  badge?: string;
+  originalPrice: number;
+  price: number;
+  description: string;
+  deviceCount?: number;
+  featuredDevices?: string[];
 }
 
 export interface DiagnosticCase {

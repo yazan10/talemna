@@ -60,8 +60,26 @@ export const Footer: React.FC<FooterProps> = ({
             <h4 className="font-bold text-[14px] text-[#1d1d1f] mb-3">الدورة التدريبية</h4>
             <ul className="space-y-2.5 text-[#555555] font-bold">
               <li>
-                <button onClick={() => scrollTo('course-details')} className="hover:text-[#0066cc] text-right flex items-center gap-1.5">
-                  <span>دورة أساسيات السوفت وير ({priceInfo.formatted})</span>
+                <button
+                  onClick={() => {
+                    onSelectTrack('comprehensive');
+                    scrollTo('course-details');
+                  }}
+                  className="hover:text-[#0066cc] text-right flex items-center gap-1.5"
+                >
+                  <span>الدورة الشاملة لسوفت وير الموبايل</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => {
+                    onSelectTrack('icloud-unlock');
+                    scrollTo('course-details');
+                  }}
+                  className="hover:text-[#ff375f] text-right flex items-center gap-1.5 text-[#ff375f] font-bold"
+                >
+                  <Apple className="w-3.5 h-3.5 text-[#ff375f]" />
+                  <span>دورة الآيكلاود وقفل الشاشة 🍏</span>
                 </button>
               </li>
               <li>
@@ -108,9 +126,15 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('course-details')} className="hover:text-[#0066cc] text-right flex items-center gap-1.5">
-                  <Apple className="w-3.5 h-3.5 text-[#1d1d1f]" />
-                  <span>نظام آبل (iOS)</span>
+                <button
+                  onClick={() => {
+                    onSelectTrack('icloud-unlock');
+                    scrollTo('course-details');
+                  }}
+                  className="hover:text-[#ff375f] text-right flex items-center gap-1.5 text-[#1d1d1f]"
+                >
+                  <Apple className="w-3.5 h-3.5 text-[#ff375f]" />
+                  <span>نظام آبل (iOS & iPadOS)</span>
                 </button>
               </li>
             </ul>

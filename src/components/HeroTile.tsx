@@ -35,6 +35,7 @@ interface HeroTileProps {
   currentCurrency: CurrencyCode;
   platformFilter: PlatformCategory;
   onSelectPlatform: (p: PlatformCategory) => void;
+  activeTrack?: CourseTier;
 }
 
 export const HeroTile: React.FC<HeroTileProps> = ({
@@ -43,8 +44,24 @@ export const HeroTile: React.FC<HeroTileProps> = ({
   onOpenVideoPreview,
   onOpenConsultation,
   currentCurrency,
+  platformFilter,
+  onSelectPlatform,
+  activeTrack,
 }) => {
-  const [activeCourseTier, setActiveCourseTier] = useState<CourseTier>('comprehensive');
+  const [activeCourseTier, setActiveCourseTier] = useState<CourseTier>(activeTrack || 'comprehensive');
+
+  React.useEffect(() => {
+    if (activeTrack) {
+      setActiveCourseTier(activeTrack);
+    }
+  }, [activeTrack]);
+
+  React.useEffect(() => {
+    if (platformFilter === 'ios') {
+      setActiveCourseTier('icloud-unlock');
+      onSelectTrack('icloud-unlock');
+    }
+  }, [platformFilter]);
 
   const selectedCourse = COURSES.find(c => c.id === activeCourseTier) || COURSES[1] || COURSES[0];
   const priceInfo = formatPrice(selectedCourse.price, currentCurrency);
@@ -56,6 +73,7 @@ export const HeroTile: React.FC<HeroTileProps> = ({
   const networkUnlockCourse = COURSES.find(c => c.id === 'network-unlock');
   const mdmUnlockCourse = COURSES.find(c => c.id === 'mdm-unlock');
   const serverUnlockCourse = COURSES.find(c => c.id === 'server-unlock');
+  const icloudUnlockCourse = COURSES.find(c => c.id === 'icloud-unlock');
 
   const fundPriceInfo = formatPrice(fundamentalsCourse.price, currentCurrency);
   const compPriceInfo = formatPrice(comprehensiveCourse.price, currentCurrency);
@@ -64,6 +82,8 @@ export const HeroTile: React.FC<HeroTileProps> = ({
   const mdmPriceInfo = formatPrice(mdmUnlockCourse?.price || 1300, currentCurrency);
   const mdmOrigInfo = formatPrice(mdmUnlockCourse?.originalPrice || 1600, currentCurrency);
   const serverPriceInfo = formatPrice(serverUnlockCourse?.price || 280, currentCurrency);
+  const icloudPriceInfo = formatPrice(icloudUnlockCourse?.price || 750, currentCurrency);
+  const icloudOrigInfo = formatPrice(icloudUnlockCourse?.originalPrice || 3000, currentCurrency);
 
   const handleSelectTier = (tier: CourseTier) => {
     setActiveCourseTier(tier);
@@ -98,7 +118,7 @@ export const HeroTile: React.FC<HeroTileProps> = ({
         </ScrollFadeBlur>
 
         {/* Course Toggle Cards in Hero */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-3.5 max-w-[1280px] mx-auto mb-6 sm:mb-8 text-right">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3 max-w-[1360px] mx-auto mb-6 sm:mb-8 text-right">
           
           {/* Card 1: Fundamentals */}
           <div
@@ -268,16 +288,63 @@ export const HeroTile: React.FC<HeroTileProps> = ({
             </div>
           </div>
 
+          {/* Card 6: iCloud & Passcode Unlock */}
+          <div
+            onClick={() => handleSelectTier('icloud-unlock')}
+            className={`p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden ${
+              activeCourseTier === 'icloud-unlock'
+                ? 'bg-gradient-to-br from-[#1c1c1e] via-[#2a131b] to-[#14080e] border-[#ff375f] shadow-xl ring-2 ring-[#ff375f]/35 text-white'
+                : 'bg-[#fbfbfd] border-[#e5e5ea] hover:border-[#ff375f]/50 opacity-85'
+            }`}
+          >
+            <div className="absolute top-1.5 left-1.5 bg-gradient-to-r from-[#ff375f] to-[#ff2d55] text-white text-[8.5px] sm:text-[9px] font-extrabold px-1.5 py-0.2 rounded-full shadow-sm flex items-center gap-0.5">
+              <span>Apple </span>
+            </div>
+            <div>
+              <div className="flex items-center justify-between gap-1.5 mb-2 mt-2 sm:mt-0">
+                <span className={`text-[9.5px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full ${activeCourseTier === 'icloud-unlock' ? 'bg-[#ff375f] text-white' : 'bg-[#e11d48] text-white'}`}>
+                  6. الآيكلاود وقفل الشاشة
+                </span>
+                <span className={`text-[12px] sm:text-[13px] font-extrabold ${activeCourseTier === 'icloud-unlock' ? 'text-[#fda4af]' : 'text-[#e11d48]'}`}>
+                  {icloudPriceInfo.formatted}
+                </span>
+              </div>
+              <h3 className={`text-[13.5px] sm:text-[14px] font-bold mb-1 flex items-center gap-1 ${activeCourseTier === 'icloud-unlock' ? 'text-white' : 'text-[#1d1d1f]'}`}>
+                <span>الآيكلاود وقفل الشاشة</span>
+                <Apple className="w-3.5 h-3.5 text-[#ff375f]" />
+              </h3>
+              <p className={`text-[10.5px] sm:text-[11.5px] font-bold leading-relaxed mb-2.5 ${activeCourseTier === 'icloud-unlock' ? 'text-[#fecdd3]' : 'text-[#666666]'}`}>
+                18 ساعة • 6 أيام (3س/يوم). تخطي وباسكود، أخطاء ريستور (110, 1..)، وحماية الفني قانونياً.
+              </p>
+            </div>
+            <div className={`flex items-center justify-between gap-1 text-[10px] sm:text-[10.5px] font-bold pt-2 border-t ${activeCourseTier === 'icloud-unlock' ? 'border-[#881337] text-[#fda4af]' : 'border-[#e5e5ea] text-[#e11d48]'}`}>
+              <span>مسار الآيباد 450 ₪</span>
+              <span className="flex items-center gap-0.5">التفاصيل <ChevronLeft className="w-3 h-3" /></span>
+            </div>
+          </div>
+
         </div>
 
         {/* Selected Course Action & Pricing Banner */}
-        <div className="bg-gradient-to-br from-[#121214] via-[#1c1c1e] to-[#0a0a0c] text-white p-4 sm:p-8 rounded-2xl sm:rounded-[28px] max-w-[900px] mx-auto shadow-2xl border border-[#2c2c2e] relative overflow-hidden mb-6 sm:mb-8">
+        <div className={`text-white p-4 sm:p-8 rounded-2xl sm:rounded-[28px] max-w-[900px] mx-auto shadow-2xl border relative overflow-hidden mb-6 sm:mb-8 transition-all ${
+          activeCourseTier === 'icloud-unlock'
+            ? 'bg-gradient-to-br from-[#151518] via-[#211118] to-[#0c090c] border-[#ff375f]/40 shadow-[#ff375f]/10'
+            : activeCourseTier === 'mdm-unlock'
+            ? 'bg-gradient-to-br from-[#12101f] via-[#1d1233] to-[#0c0a18] border-[#a855f7]/40 shadow-[#a855f7]/10'
+            : activeCourseTier === 'server-unlock'
+            ? 'bg-gradient-to-br from-[#0c1f30] via-[#0e2d46] to-[#081522] border-[#38bdf8]/40 shadow-[#38bdf8]/10'
+            : 'bg-gradient-to-br from-[#121214] via-[#1c1c1e] to-[#0a0a0c] border-[#2c2c2e]'
+        }`}>
           
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
             
             {/* Left: Price Details */}
             <div className="text-center md:text-right w-full md:w-auto">
-              <div className="inline-flex items-center gap-2 bg-[#ff9f0a]/20 border border-[#ff9f0a]/40 text-[#ff9f0a] px-3 py-0.5 rounded-full text-[11px] font-bold mb-2">
+              <div className={`inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-[11px] font-bold mb-2 border ${
+                activeCourseTier === 'icloud-unlock'
+                  ? 'bg-[#ff375f]/20 border-[#ff375f]/40 text-[#fda4af]'
+                  : 'bg-[#ff9f0a]/20 border-[#ff9f0a]/40 text-[#ff9f0a]'
+              }`}>
                 <span>⚡ {selectedCourse.title}</span>
               </div>
               <div className="flex flex-wrap items-baseline justify-center md:justify-start gap-2.5 sm:gap-3">
@@ -291,16 +358,34 @@ export const HeroTile: React.FC<HeroTileProps> = ({
                   {savingsText}
                 </span>
               </div>
-              <p className="text-[11px] sm:text-[13px] text-[#a1a1a6] mt-2 font-bold leading-relaxed">
-                ✓ شامل {selectedCourse.durationHours} ساعة تدريبية ({selectedCourse.lecturesCount} محاضرة) + أدوات الفلاش + المتابعة والشهادة
-              </p>
+              {activeCourseTier === 'icloud-unlock' ? (
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-2">
+                  <span className="bg-white/10 text-white text-[11px] font-bold px-2 py-0.5 rounded-md border border-white/10">
+                    📱 باقة الآيفون: 750 ₪
+                  </span>
+                  <span className="bg-[#ff375f]/20 text-[#fda4af] text-[11px] font-bold px-2 py-0.5 rounded-md border border-[#ff375f]/30">
+                    📟 باقة الآيباد: 450 ₪
+                  </span>
+                  <span className="bg-[#ff9f0a]/20 text-[#ff9f0a] text-[11px] font-bold px-2 py-0.5 rounded-md border border-[#ff9f0a]/30">
+                    ✨ الباقة الشاملة (اثنين معاً): 1000 ₪
+                  </span>
+                </div>
+              ) : (
+                <p className="text-[11px] sm:text-[13px] text-[#a1a1a6] mt-2 font-bold leading-relaxed">
+                  ✓ شامل {selectedCourse.durationHours} ساعة تدريبية ({selectedCourse.lecturesCount} محاضرة) + أدوات الفلاش + المتابعة والشهادة
+                </p>
+              )}
             </div>
 
             {/* Right: Actions */}
             <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full md:w-auto">
               <button
                 onClick={() => onOpenCheckout(selectedCourse.id)}
-                className="w-full sm:w-auto bg-[#0066cc] hover:bg-[#0071e3] text-white text-[14px] sm:text-[15px] font-bold px-6 sm:px-7 py-3 sm:py-3.5 rounded-full transition-all apple-btn-active shadow-lg flex items-center justify-center gap-2 shrink-0"
+                className={`w-full sm:w-auto text-white text-[14px] sm:text-[15px] font-bold px-6 sm:px-7 py-3 sm:py-3.5 rounded-full transition-all apple-btn-active shadow-lg flex items-center justify-center gap-2 shrink-0 ${
+                  activeCourseTier === 'icloud-unlock'
+                    ? 'bg-[#ff375f] hover:bg-[#e11d48]'
+                    : 'bg-[#0066cc] hover:bg-[#0071e3]'
+                }`}
               >
                 <span>سجل في الدورة الآن</span>
                 <ArrowLeft className="w-4 h-4" />
@@ -318,18 +403,37 @@ export const HeroTile: React.FC<HeroTileProps> = ({
 
           {/* Quick Pillars Row inside Hero Card */}
           <div className="mt-5 pt-4 border-t border-[#2c2c2e] grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-right">
-            <div className="flex items-center gap-2 text-[11px] sm:text-[12px] text-[#d2d2d7]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#30d158] shrink-0" />
-              <span>لا يشترط أي خبرة سابقة في الصيانة</span>
-            </div>
-            <div className="flex items-center gap-2 text-[11px] sm:text-[12px] text-[#d2d2d7]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#30d158] shrink-0" />
-              <span>تغطية أكثر من 14 براند وجميع المعالجات</span>
-            </div>
-            <div className="flex items-center gap-2 text-[11px] sm:text-[12px] text-[#d2d2d7]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#30d158] shrink-0" />
-              <span>شهادة معتمدة ومختومة + تقرير أداء</span>
-            </div>
+            {activeCourseTier === 'icloud-unlock' ? (
+              <>
+                <div className="flex items-center gap-2 text-[11px] sm:text-[12px] text-[#d2d2d7]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#ff375f] shrink-0" />
+                  <span>فحص المالك الشرعي وعقود إخلاء المسؤولية القانونية</span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] sm:text-[12px] text-[#d2d2d7]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#ff375f] shrink-0" />
+                  <span>تشخيص وحل أخطاء ريستور الآيتونز (110, 1, 2, 3...)</span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] sm:text-[12px] text-[#d2d2d7]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#ff375f] shrink-0" />
+                  <span>تغطية 78+ موديلاً بشبكة وبدون شبكة (WiFi Only)</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex items-center gap-2 text-[11px] sm:text-[12px] text-[#d2d2d7]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#30d158] shrink-0" />
+                  <span>لا يشترط أي خبرة سابقة في الصيانة</span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] sm:text-[12px] text-[#d2d2d7]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#30d158] shrink-0" />
+                  <span>تغطية أكثر من 14 براند وجميع المعالجات</span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] sm:text-[12px] text-[#d2d2d7]">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#30d158] shrink-0" />
+                  <span>شهادة معتمدة ومختومة + تقرير أداء</span>
+                </div>
+              </>
+            )}
           </div>
 
         </div>

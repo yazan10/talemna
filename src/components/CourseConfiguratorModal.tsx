@@ -37,6 +37,7 @@ export const CourseConfiguratorModal: React.FC<CourseConfiguratorModalProps> = (
   onSelectCurrency,
 }) => {
   const [selectedTrack, setSelectedTrack] = useState<CourseTier>(initialTrack);
+  const [selectedSubTrack, setSelectedSubTrack] = useState<string>('iphone');
   const [activationChannel, setActivationChannel] = useState<'whatsapp' | 'instagram'>('whatsapp');
   
   // User Form with Location Hierarchy
@@ -58,14 +59,22 @@ export const CourseConfiguratorModal: React.FC<CourseConfiguratorModalProps> = (
   if (!isOpen) return null;
 
   const currentCourse = COURSES.find(c => c.id === selectedTrack) || COURSES[1] || COURSES[0];
-  const priceInfo = formatPrice(currentCourse.price, currentCurrency);
-  const origPriceInfo = formatPrice(currentCourse.originalPrice, currentCurrency);
+  
+  const activeSubTrack = (selectedTrack === 'icloud-unlock' && currentCourse.tracks)
+    ? currentCourse.tracks.find(t => t.id === selectedSubTrack) || currentCourse.tracks[0]
+    : null;
+
+  const effectivePrice = activeSubTrack ? activeSubTrack.price : currentCourse.price;
+  const effectiveOrigPrice = activeSubTrack ? activeSubTrack.originalPrice : currentCourse.originalPrice;
+
+  const priceInfo = formatPrice(effectivePrice, currentCurrency);
+  const origPriceInfo = formatPrice(effectiveOrigPrice, currentCurrency);
 
   const getOrderSummaryText = () => {
     return (
       `⭐ طلب حجز وتسجيل في ${currentCourse.title} ⭐\n\n` +
-      `📌 اسم الدورة: ${currentCourse.title}\n` +
-      `⏱️ المدة الإجمالية: ${currentCourse.durationHours} ساعة تدريبية (${currentCourse.lecturesCount} محاضرة على مدار ${currentCourse.weeksCount} أسابيع)\n` +
+      `📌 اسم الدورة: ${currentCourse.title}${activeSubTrack ? ` [${activeSubTrack.name}]` : ''}\n` +
+      `⏱️ المدة الإجمالية: ${currentCourse.durationHours} ساعة تدريبية (${currentCourse.lecturesCount} محاضرات • ${currentCourse.id === 'icloud-unlock' ? '6 أيام بمعدل 3 ساعات يومياً بفاصل 15 د' : `${currentCourse.weeksCount} أسابيع`})\n` +
       `👤 اسم المتدرب: ${fullName || 'طالب جديد'}\n` +
       `📱 رقم الهاتف / الواتساب: ${phone || 'غير محدد'}\n` +
       `📍 الموقع: ${country} - ${city} (${villageOrArea})\n` +
@@ -139,7 +148,7 @@ export const CourseConfiguratorModal: React.FC<CourseConfiguratorModalProps> = (
               <label className="block text-[13px] sm:text-[14px] font-bold text-[#1d1d1f]">
                 1. اختر الدورة التدريبية التي تود التسجيل فيها:
               </label>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {COURSES.map((course) => {
                   const isSelected = selectedTrack === course.id;
                   const cPrice = formatPrice(course.price, currentCurrency);
@@ -148,7 +157,12 @@ export const CourseConfiguratorModal: React.FC<CourseConfiguratorModalProps> = (
                   return (
                     <div
                       key={course.id}
-                      onClick={() => setSelectedTrack(course.id)}
+                      onClick={() => {
+                        setSelectedTrack(course.id);
+                        if (course.id === 'icloud-unlock') {
+                          setSelectedSubTrack('iphone');
+                        }
+                      }}
                       className={`p-3.5 sm:p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                         isSelected
                           ? 'border-[#0066cc] bg-[#0066cc]/5 shadow-md'
@@ -157,25 +171,47 @@ export const CourseConfiguratorModal: React.FC<CourseConfiguratorModalProps> = (
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <span className={`text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap ${course.id === 'comprehensive' ? 'bg-[#ff9f0a] text-black' : 'bg-[#0066cc] text-white'}`}>
-                            {course.id === 'comprehensive' ? 'الدورة التدريبية الشاملة' : 'دورة الأساسيات'}
+                          <span className={`text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap ${
+                            course.id === 'icloud-unlock'
+                              ? 'bg-[#ff375f] text-white'
+                              : course.id === 'comprehensive'
+                              ? 'bg-[#ff9f0a] text-black'
+                              : course.id === 'mdm-unlock'
+                              ? 'bg-[#a855f7] text-white'
+                              : course.id === 'server-unlock'
+                              ? 'bg-[#0284c7] text-white'
+                              : course.id === 'network-unlock'
+                              ? 'bg-[#0a2540] text-[#2c8fff]'
+                              : 'bg-[#0066cc] text-white'
+                          }`}>
+                            {course.id === 'icloud-unlock'
+                              ? 'آيكلاود وقفل الشاشة 🍏'
+                              : course.id === 'comprehensive'
+                              ? 'الدورة الشاملة'
+                              : course.id === 'mdm-unlock'
+                              ? 'قفل MDM (3 حلول)'
+                              : course.id === 'server-unlock'
+                              ? 'سيرفرات الفك'
+                              : course.id === 'network-unlock'
+                              ? 'فك الشبكات SIM'
+                              : 'دورة الأساسيات'}
                           </span>
                           <div className="text-left shrink-0">
-                            <span className="text-[15px] sm:text-[16px] font-extrabold text-[#0066cc]">{cPrice.formatted}</span>
+                            <span className="text-[14px] sm:text-[15px] font-extrabold text-[#0066cc]">{cPrice.formatted}</span>
                             <span className="text-[10px] sm:text-[11px] line-through text-[#86868b] block">{cOrig.formatted}</span>
                           </div>
                         </div>
 
-                        <h4 className="text-[14px] sm:text-[15px] font-bold text-[#1d1d1f] mb-1">{course.title}</h4>
-                        <p className="text-[11px] sm:text-[12px] text-[#555555] font-bold leading-relaxed mb-3">
-                          {course.durationHours} ساعة تدريبية ({course.lecturesCount} محاضرة على مدار {course.weeksCount} أسابيع)
+                        <h4 className="text-[13px] sm:text-[14px] font-bold text-[#1d1d1f] mb-1">{course.title}</h4>
+                        <p className="text-[10.5px] sm:text-[11px] text-[#555555] font-bold leading-relaxed mb-2.5">
+                          {course.durationHours} ساعة تدريبية ({course.lecturesCount} محاضرات • {course.id === 'icloud-unlock' ? '6 أيام (3 س/يوم)' : course.id === 'server-unlock' ? 'يومان' : `${course.weeksCount} أسابيع`})
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#0066cc] pt-2 border-t border-[#e5e5ea]">
-                        <span className="truncate">{course.trainingMethod}</span>
-                        <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center border-[#0066cc] shrink-0">
-                          {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-[#0066cc]" />}
+                      <div className="flex items-center justify-between text-[10.5px] font-bold text-[#0066cc] pt-2 border-t border-[#e5e5ea]">
+                        <span className="truncate">{course.id === 'icloud-unlock' ? 'iPhone & iPad معاً' : course.trainingMethod}</span>
+                        <div className="w-4 h-4 rounded-full border-2 flex items-center justify-center border-[#0066cc] shrink-0">
+                          {isSelected && <div className="w-2 h-2 rounded-full bg-[#0066cc]" />}
                         </div>
                       </div>
                     </div>
@@ -183,6 +219,57 @@ export const CourseConfiguratorModal: React.FC<CourseConfiguratorModalProps> = (
                 })}
               </div>
             </div>
+
+            {/* Sub-Tracks Selector for iCloud & Screen Lock Course */}
+            {selectedTrack === 'icloud-unlock' && currentCourse.tracks && (
+              <div className="bg-[#1c1c1e] text-white p-4 sm:p-5 rounded-2xl border border-[#3a3a3c] space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                  <span className="text-[13px] font-bold text-white flex items-center gap-1.5">
+                    <span>📱 اختر المسار المطلوب لدورة الآيكلاود وقفل الشاشة:</span>
+                  </span>
+                  <span className="text-[11px] text-[#ff375f] font-bold bg-[#ff375f]/15 px-2.5 py-0.5 rounded-full border border-[#ff375f]/30">
+                    خصم استثنائي لفترة محدودة
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {currentCourse.tracks.map((track) => {
+                    const isTrackActive = selectedSubTrack === track.id;
+                    const tPrice = formatPrice(track.price, currentCurrency);
+                    const tOrig = formatPrice(track.originalPrice, currentCurrency);
+
+                    return (
+                      <button
+                        key={track.id}
+                        type="button"
+                        onClick={() => setSelectedSubTrack(track.id)}
+                        className={`p-3 rounded-xl border text-right transition-all flex flex-col justify-between cursor-pointer ${
+                          isTrackActive
+                            ? 'bg-[#2c2c2e] border-[#ff375f] shadow-lg ring-2 ring-[#ff375f]/50'
+                            : 'bg-white/5 border-white/10 hover:bg-white/10'
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-1 mb-1.5">
+                            <span className="text-[10px] font-extrabold bg-[#ff375f]/20 text-[#ff375f] px-2 py-0.5 rounded-full">
+                              {track.badge || 'مسار'}
+                            </span>
+                            <span className="text-[9.5px] text-gray-400 font-bold">{track.deviceCount} طراز مدعوم</span>
+                          </div>
+                          <h5 className="text-[12.5px] font-bold text-white mb-1">{track.name}</h5>
+                          <p className="text-[10.5px] text-gray-300 leading-relaxed mb-2.5 line-clamp-2">{track.description}</p>
+                        </div>
+
+                        <div className="flex items-baseline justify-between pt-2 border-t border-white/10 w-full">
+                          <span className="text-[15px] font-extrabold text-[#30d158]">{tPrice.formatted}</span>
+                          <span className="text-[11px] text-gray-400 line-through">{tOrig.formatted}</span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Selected Course Summary Banner */}
             <div className="bg-[#f5f5f7] border border-[#e5e5ea] p-4 sm:p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">

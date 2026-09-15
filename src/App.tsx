@@ -447,6 +447,7 @@ export default function App() {
 
       {/* 4. Hero Section with Course Highlights & Price Tags */}
       <HeroTile
+        activeTrack={activeTrack}
         onSelectTrack={handleSelectTrack}
         onOpenCheckout={handleOpenCheckout}
         onOpenVideoPreview={() => setVideoModalOpen(true)}

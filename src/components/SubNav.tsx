@@ -68,22 +68,31 @@ export const SubNav: React.FC<SubNavProps> = ({
             <span>HyperOS</span>
           </button>
           <button
-            onClick={() => onSelectPlatform('ios')}
+            onClick={() => {
+              onSelectPlatform('ios');
+              onSelectTrack('icloud-unlock');
+            }}
             className={`flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] sm:text-[12px] font-bold transition-all apple-btn-active ${
               platformFilter === 'ios'
                 ? 'bg-[#1d1d1f] text-white shadow-xs'
                 : 'text-[#555555] hover:text-[#1d1d1f]'
             }`}
           >
-            <Apple className="w-3 h-3" />
-            <span>iOS</span>
+            <Apple className="w-3 h-3 text-[#ff375f]" />
+            <span>iOS (الآيكلاود)</span>
           </button>
         </div>
 
         {/* Center: Course Title Pill */}
         <div className="hidden lg:flex items-center gap-2 text-[12px] text-[#555555]">
-          <span className="bg-[#0066cc]/10 text-[#0066cc] px-2.5 py-0.5 rounded-md font-bold">
-            {currentCourse.durationHours} ساعة تدريبية • {currentCourse.lecturesCount} محاضرة • {currentCourse.weeksCount} أسابيع
+          <span className={`px-2.5 py-0.5 rounded-md font-bold ${
+            currentCourse.id === 'icloud-unlock'
+              ? 'bg-[#ff375f]/15 text-[#e11d48]'
+              : 'bg-[#0066cc]/10 text-[#0066cc]'
+          }`}>
+            {currentCourse.id === 'icloud-unlock'
+              ? '18 ساعة تدريبية • 6 أيام مكثفة • تخطي وحماية قانونية وأخطاء ريستور'
+              : `${currentCourse.durationHours} ساعة تدريبية • ${currentCourse.lecturesCount} محاضرة • ${currentCourse.weeksCount} أسابيع`}
           </span>
           <span className="font-bold text-[#1d1d1f]">
             {currentCourse.trainingMethod}
@@ -94,14 +103,18 @@ export const SubNav: React.FC<SubNavProps> = ({
         <div className="flex items-center gap-2.5 shrink-0">
           <div className="text-left md:text-right flex items-baseline gap-1.5">
             <span className="text-[11px] text-[#7a7a7a] hidden sm:inline font-bold">السعر:</span>
-            <span className="text-[15px] sm:text-[16px] font-bold text-[#0066cc]">
+            <span className={`text-[15px] sm:text-[16px] font-bold ${currentCourse.id === 'icloud-unlock' ? 'text-[#e11d48]' : 'text-[#0066cc]'}`}>
               {priceInfo.formatted}
             </span>
           </div>
 
           <button
             onClick={() => onOpenCheckout(currentCourse.id)}
-            className="bg-[#0066cc] hover:bg-[#0071e3] text-white text-[12px] font-bold px-3.5 py-1 rounded-full transition-all apple-btn-active flex items-center gap-1 shadow-xs"
+            className={`text-white text-[12px] font-bold px-3.5 py-1 rounded-full transition-all apple-btn-active flex items-center gap-1 shadow-xs ${
+              currentCourse.id === 'icloud-unlock'
+                ? 'bg-[#ff375f] hover:bg-[#e11d48]'
+                : 'bg-[#0066cc] hover:bg-[#0071e3]'
+            }`}
           >
             <span>التسجيل المباشر</span>
             <ArrowLeft className="w-3 h-3" />

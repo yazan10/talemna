@@ -59,6 +59,7 @@ import {
   Activity,
   Layers3,
   Image as ImageIcon,
+  Apple,
 } from 'lucide-react';
 import {
   CertificateRecord,
@@ -89,6 +90,7 @@ import { AdminAnalyticsManager } from './AdminAnalyticsManager';
 import { AdminCustomCoursesManager } from './AdminCustomCoursesManager';
 import { AdminDownloadsManager } from './AdminDownloadsManager';
 import { AdminMyAppsManager } from './AdminMyAppsManager';
+import { AdminICloudCourseManager } from './AdminICloudCourseManager';
 import { StudentInvoiceModal } from './StudentInvoiceModal';
 import { AdminCertificateStudio } from './AdminCertificateStudio';
 
@@ -105,6 +107,7 @@ type AdminTab =
   | 'custom_courses'
   | 'downloads_manager'
   | 'my_apps'
+  | 'icloud_course'
   | 'attendance_sessions'
   | 'quizzes'
   | 'site_content'
@@ -608,6 +611,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardProps> = ({
     { id: 'custom_courses', label: 'إدارة الدورات المخصصة', icon: Layers3 },
     { id: 'downloads_manager', label: 'مركز تحميل الأدوات والتعريفات', icon: Download },
     { id: 'my_apps', label: 'قسم تطبيقاتي (AN)', icon: Smartphone },
+    { id: 'icloud_course', label: 'دورة الآيكلاود وقفل الشاشة (Apple)', icon: Apple },
     { id: 'attendance_sessions', label: 'حضور المحاضرات المباشرة', icon: Clock, count: attendanceSessions.length },
     { id: 'quizzes', label: 'الاختبارات وبنك الأسئلة', icon: FileSpreadsheet },
     { id: 'site_content', label: 'إدارة الموقع والمحتوى', icon: Sliders },
@@ -995,6 +999,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardProps> = ({
           {/* TAB: MY APPS (قسم تطبيقاتي) */}
           {activeTab === 'my_apps' && (
             <AdminMyAppsManager onDataChanged={refreshAllData} />
+          )}
+
+          {/* TAB: iCLOUD & SCREEN LOCK COURSE MANAGER (Apple) */}
+          {activeTab === 'icloud_course' && (
+            <AdminICloudCourseManager onDataChanged={refreshAllData} />
           )}
 
           {/* TAB 2: ATTENDANCE SESSIONS */}

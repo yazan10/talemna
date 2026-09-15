@@ -76,17 +76,38 @@ export const SyllabusModal: React.FC<SyllabusModalProps> = ({
               <div className="text-[11px] text-[#7a7a7a] font-bold">إجمالي التدريب</div>
             </div>
             <div>
-              <div className="text-[17px] font-bold text-[#1d1d1f]">{currentCourse.lecturesCount} محاضرة</div>
-              <div className="text-[11px] text-[#7a7a7a] font-bold">{currentCourse.id === 'comprehensive' ? '2.5 ساعة لكل محاضرة' : 'ساعتان لكل محاضرة'}</div>
+              <div className="text-[17px] font-bold text-[#1d1d1f]">
+                {currentCourse.id === 'icloud-unlock' ? '6 أيام مكثفة' : `${currentCourse.lecturesCount} محاضرة`}
+              </div>
+              <div className="text-[11px] text-[#7a7a7a] font-bold">
+                {currentCourse.id === 'icloud-unlock' ? '3 ساعات يومياً بفاصل 15د' : currentCourse.id === 'comprehensive' ? '2.5 ساعة لكل محاضرة' : currentCourse.id === 'server-unlock' ? '90 دقيقة لكل محاضرة' : 'ساعتان لكل محاضرة'}
+              </div>
             </div>
             <div>
-              <div className="text-[17px] font-bold text-[#1d1d1f]">{currentCourse.weeksCount} أسابيع</div>
-              <div className="text-[11px] text-[#7a7a7a] font-bold">محاضرتان أسبوعياً</div>
+              <div className="text-[17px] font-bold text-[#1d1d1f]">
+                {currentCourse.id === 'icloud-unlock' ? '6 أيام' : currentCourse.id === 'server-unlock' ? 'يومان' : `${currentCourse.weeksCount} أسابيع`}
+              </div>
+              <div className="text-[11px] text-[#7a7a7a] font-bold">
+                {currentCourse.id === 'icloud-unlock' ? 'تدريب يومي مكثف' : currentCourse.id === 'server-unlock' ? 'تدريب مكثف' : 'محاضرتان أسبوعياً'}
+              </div>
             </div>
             <div>
               <div className="text-[17px] font-bold text-[#0066cc]">{priceInfo.formatted}</div>
               <div className="text-[11px] text-[#7a7a7a] font-bold">الرسوم الشاملة</div>
             </div>
+          </div>
+
+          {/* Course Overview & What you will learn in Modal */}
+          <div className="bg-[#f8f9fa] border border-[#e5e5ea] rounded-2xl p-4 sm:p-5 space-y-3">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#0066cc]"></span>
+              <h4 className="text-[14px] sm:text-[15px] font-bold text-[#1d1d1f]">
+                نبذة ووصف الدورة:
+              </h4>
+            </div>
+            <p className="text-[12px] sm:text-[13px] text-[#444444] leading-relaxed font-bold">
+              {currentCourse.detailedDescription || currentCourse.tagline}
+            </p>
           </div>
 
           {/* Lectures List */}
